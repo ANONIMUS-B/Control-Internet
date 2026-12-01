@@ -74,8 +74,8 @@ const MONTH_GRADIENTS = [
     'from-orange-500 to-amber-600', // Abr
     'from-emerald-500 to-teal-600', // May
     'from-teal-500 to-cyan-600', // Jun
-    'from-cyan-500 to-blue-600', // Jul
-    'from-blue-500 to-indigo-600', // Ago
+    'from-cyan-500 to-violet-600', // Jul
+    'from-violet-500 to-indigo-600', // Ago
     'from-indigo-500 to-purple-600', // Sep
     'from-purple-500 to-fuchsia-600', // Oct
     'from-fuchsia-500 to-pink-600', // Nov
@@ -289,11 +289,11 @@ export default function Index({ periods = [], flash }: Props) {
         <div className="min-h-screen p-4 md:p-6">
             <Head title="Períodos por Mes" />
 
-            <div className="mx-auto w-full max-w-7xl space-y-6">
+            <div className="mx-auto w-full max-w-none space-y-6">
                 {/* ===== HERO / ENCABEZADO MODERNO ===== */}
                 <div className="relative overflow-hidden rounded-3xl border border-indigo-500/20 bg-gradient-to-br from-indigo-900 via-slate-900 to-purple-950 p-6 text-white shadow-xl md:p-8">
                     <div className="pointer-events-none absolute top-0 right-0 h-96 w-96 rounded-full bg-purple-500/10 blur-3xl" />
-                    <div className="pointer-events-none absolute right-1/4 bottom-0 h-64 w-64 rounded-full bg-blue-500/10 blur-2xl" />
+                    <div className="pointer-events-none absolute right-1/4 bottom-0 h-64 w-64 rounded-full bg-violet-500/10 blur-2xl" />
 
                     <div className="relative flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
                         <div className="space-y-2">
@@ -314,7 +314,7 @@ export default function Index({ periods = [], flash }: Props) {
                         <div className="flex items-center gap-3">
                             <Link
                                 href="/admin/report-periods/create"
-                                className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-600 px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-indigo-500/30 transition-all duration-200 hover:scale-105 hover:from-blue-600 hover:via-indigo-600 hover:to-purple-700 hover:shadow-indigo-500/50 active:scale-95"
+                                className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-violet-500 via-indigo-500 to-purple-600 px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-indigo-500/30 transition-all duration-200 hover:scale-105 hover:from-violet-600 hover:via-indigo-600 hover:to-purple-700 hover:shadow-indigo-500/50 active:scale-95"
                             >
                                 <Plus className="h-4 w-4" />
                                 <span>Nuevo Período</span>
@@ -373,24 +373,24 @@ export default function Index({ periods = [], flash }: Props) {
                     </div>
 
                     {/* Próximos */}
-                    <div className="rounded-2xl border border-blue-200/80 bg-white p-4 shadow-sm transition-all duration-200 hover:shadow-md dark:border-blue-500/20 dark:bg-slate-800/60">
+                    <div className="rounded-2xl border border-violet-200/80 bg-white p-4 shadow-sm transition-all duration-200 hover:shadow-md dark:border-violet-500/20 dark:bg-slate-800/60">
                         <div className="flex items-center justify-between">
-                            <span className="text-xs font-medium text-blue-700 dark:text-blue-400">
+                            <span className="text-xs font-medium text-violet-700 dark:text-violet-400">
                                 Próximos a Abrir
                             </span>
-                            <div className="rounded-xl border border-blue-100 bg-blue-50 p-2 text-blue-600 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-400">
+                            <div className="rounded-xl border border-violet-100 bg-violet-50 p-2 text-violet-600 dark:border-violet-500/20 dark:bg-violet-500/10 dark:text-violet-400">
                                 <Clock className="h-4 w-4" />
                             </div>
                         </div>
                         <div className="mt-2 flex items-baseline gap-2">
-                            <span className="text-2xl font-black text-blue-600 dark:text-blue-400">
+                            <span className="text-2xl font-black text-violet-600 dark:text-violet-400">
                                 {stats.upcoming}
                             </span>
                             <span className="text-[11px] text-gray-500 dark:text-neutral-400">
                                 programados
                             </span>
                         </div>
-                        <div className="mt-2 text-[10px] text-blue-600/80 dark:text-blue-400/80">
+                        <div className="mt-2 text-[10px] text-violet-600/80 dark:text-violet-400/80">
                             Agendados para fechas futuras
                         </div>
                     </div>
@@ -542,7 +542,7 @@ export default function Index({ periods = [], flash }: Props) {
                                 onClick={() => setViewMode('grid')}
                                 className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-all ${
                                     viewMode === 'grid'
-                                        ? 'bg-white text-indigo-600 shadow-sm dark:bg-slate-800 dark:text-indigo-400'
+                                        ? 'bg-white text-indigo-600 shadow-sm dark:bg-[#211d2c] dark:text-indigo-400'
                                         : 'text-gray-500 hover:text-gray-900 dark:text-neutral-400 dark:hover:text-white'
                                 }`}
                                 title="Vista en tarjetas"
@@ -554,7 +554,7 @@ export default function Index({ periods = [], flash }: Props) {
                                 onClick={() => setViewMode('table')}
                                 className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-all ${
                                     viewMode === 'table'
-                                        ? 'bg-white text-indigo-600 shadow-sm dark:bg-slate-800 dark:text-indigo-400'
+                                        ? 'bg-white text-indigo-600 shadow-sm dark:bg-[#211d2c] dark:text-indigo-400'
                                         : 'text-gray-500 hover:text-gray-900 dark:text-neutral-400 dark:hover:text-white'
                                 }`}
                                 title="Vista en tabla"
@@ -584,7 +584,7 @@ export default function Index({ periods = [], flash }: Props) {
                                             period.is_current
                                                 ? 'border-emerald-300 ring-1 shadow-emerald-500/5 ring-emerald-500/20 dark:border-emerald-500/30'
                                                 : period.is_upcoming
-                                                  ? 'border-blue-200 dark:border-blue-500/20'
+                                                  ? 'border-violet-200 dark:border-violet-500/20'
                                                   : 'border-gray-200/80 dark:border-white/10'
                                         }`}
                                     >
@@ -640,7 +640,7 @@ export default function Index({ periods = [], flash }: Props) {
                                                             En curso
                                                         </span>
                                                     ) : period.is_upcoming ? (
-                                                        <span className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-100 px-2.5 py-1 text-[11px] font-semibold text-blue-700 dark:border-blue-500/25 dark:bg-blue-500/15 dark:text-blue-400">
+                                                        <span className="inline-flex items-center gap-1 rounded-full border border-violet-200 bg-violet-100 px-2.5 py-1 text-[11px] font-semibold text-violet-700 dark:border-violet-500/25 dark:bg-violet-500/15 dark:text-violet-400">
                                                             <Clock className="h-3 w-3" />
                                                             Próximo
                                                         </span>
@@ -690,7 +690,7 @@ export default function Index({ periods = [], flash }: Props) {
                                                         </span>
                                                     )}
                                                     {period.is_upcoming && (
-                                                        <span className="font-semibold text-blue-600 dark:text-blue-400">
+                                                        <span className="font-semibold text-violet-600 dark:text-violet-400">
                                                             Abre en{' '}
                                                             {
                                                                 period.days_remaining
@@ -758,7 +758,7 @@ export default function Index({ periods = [], flash }: Props) {
                             })}
                         </div>
                     ) : (
-                        <div className="rounded-3xl border border-gray-200 bg-white p-12 text-center shadow-sm dark:border-white/10 dark:bg-slate-800/50">
+                        <div className="rounded-3xl border border-gray-200 bg-white p-12 text-center shadow-sm dark:border-white/10 dark:bg-[#211d2c]/80">
                             <div className="mx-auto max-w-md space-y-4">
                                 <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-indigo-100 bg-indigo-50 text-indigo-500 dark:border-indigo-500/20 dark:bg-indigo-500/10">
                                     <CalendarDays className="h-8 w-8" />
@@ -891,7 +891,7 @@ export default function Index({ periods = [], flash }: Props) {
                                                                 d)
                                                             </span>
                                                         ) : period.is_upcoming ? (
-                                                            <span className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-100 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700 dark:border-blue-500/25 dark:bg-blue-500/15 dark:text-blue-400">
+                                                            <span className="inline-flex items-center gap-1 rounded-full border border-violet-200 bg-violet-100 px-2.5 py-0.5 text-[11px] font-semibold text-violet-700 dark:border-violet-500/25 dark:bg-violet-500/15 dark:text-violet-400">
                                                                 Próximo
                                                             </span>
                                                         ) : period.is_active ? (

@@ -28,12 +28,15 @@ interface Notification {
 interface NotificationsProps {
     notifications: Notification[];
     unreadCount: number;
+    variant?: 'default' | 'sidebar';
 }
 
 export default function Notifications({
     notifications,
     unreadCount,
+    variant = 'default',
 }: NotificationsProps) {
+    const isSidebar = variant === 'sidebar';
     const [isOpen, setIsOpen] = useState(false);
     const [items, setItems] = useState<Notification[]>(notifications);
     const [count, setCount] = useState(unreadCount);
@@ -245,12 +248,30 @@ export default function Notifications({
         <div className="relative inline-block">
             <button
                 ref={buttonRef}
+                type="button"
+                aria-label="Notificaciones"
                 onClick={() => setIsOpen(!isOpen)}
-                className="relative rounded-lg p-2 transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                className={
+                    isSidebar
+                        ? 'relative flex size-8 items-center justify-center rounded-lg text-slate-500 transition-all hover:bg-white hover:text-violet-700 hover:shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 dark:text-slate-300 dark:hover:bg-violet-500/15 dark:hover:text-white'
+                        : 'relative rounded-lg p-2 transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800'
+                }
             >
-                <Bell className="h-5 w-5 text-neutral-600 dark:text-neutral-400" />
+                <Bell
+                    className={
+                        isSidebar
+                            ? 'h-[18px] w-[18px] transition-colors'
+                            : 'h-5 w-5 text-neutral-600 dark:text-neutral-400'
+                    }
+                />
                 {count > 0 && (
-                    <span className="absolute -top-1 -right-1 flex h-5 w-5 animate-pulse items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white">
+                    <span
+                        className={
+                            isSidebar
+                                ? 'absolute -top-0.5 -right-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-gradient-to-r from-[#d91a9c] to-[#7c2ae8] px-1 text-[10px] font-bold text-white shadow-sm ring-2 ring-white dark:ring-[#1b1729]'
+                                : 'absolute -top-1 -right-1 flex h-5 w-5 animate-pulse items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white'
+                        }
+                    >
                         {count > 9 ? '9+' : count}
                     </span>
                 )}
@@ -279,7 +300,7 @@ export default function Notifications({
                             {count > 0 && (
                                 <button
                                     onClick={markAllAsRead}
-                                    className="flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700 dark:text-blue-400 dark:hover:bg-blue-950/30 dark:hover:text-blue-300"
+                                    className="flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-violet-600 transition-colors hover:bg-violet-50 hover:text-violet-700 dark:text-violet-300 dark:hover:bg-violet-500/15 dark:hover:text-violet-200"
                                     title="Marcar todas como leídas"
                                 >
                                     <Check className="h-3 w-3" />
@@ -308,7 +329,7 @@ export default function Notifications({
                                     key={notification.id}
                                     className={`group cursor-pointer border-b border-neutral-100 p-4 transition-colors dark:border-neutral-800 ${
                                         !notification.is_read
-                                            ? 'bg-blue-50/50 hover:bg-blue-100/50 dark:bg-blue-950/20 dark:hover:bg-blue-950/40'
+                                            ? 'bg-violet-50/55 hover:bg-violet-100/50 dark:bg-violet-500/10 dark:hover:bg-violet-500/20'
                                             : 'hover:bg-neutral-50 dark:hover:bg-neutral-800/50'
                                     }`}
                                     onClick={() =>
@@ -334,7 +355,7 @@ export default function Notifications({
                                         </div>
                                         <div className="flex flex-shrink-0 items-start gap-1">
                                             {!notification.is_read && (
-                                                <span className="mt-1.5 inline-block h-2 w-2 rounded-full bg-blue-500"></span>
+                                                <span className="mt-1.5 inline-block h-2 w-2 rounded-full bg-violet-600 dark:bg-violet-400"></span>
                                             )}
                                             <button
                                                 onClick={(e) =>

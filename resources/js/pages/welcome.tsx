@@ -1,60 +1,122 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import {
-    Wifi,
-    FileText,
-    ShieldCheck,
-    User,
-    ChevronRight,
-    CheckCircle2,
-    Phone,
-    Globe,
-    Check,
-    Star,
+    ArrowRight,
     BarChart2,
+    Check,
+    CheckCircle2,
+    ChevronRight,
+    Clock,
+    FileCheck2,
+    FileText,
+    Globe,
     PenLine,
+    Phone,
+    ShieldCheck,
+    Sparkles,
+    Star,
+    User,
+    Wifi,
 } from 'lucide-react';
 import { dashboard, login } from '@/routes';
 import { index as reportsIndex } from '@/routes/reports';
 import { index as signatureIndex } from '@/routes/signature';
 
+const AUDIT_CHECKS = [
+    {
+        label: 'Acta mensual emitida y firmada por Dirección IE',
+        icon: FileText,
+        iconBox: 'bg-violet-100/90 text-violet-600',
+    },
+    {
+        label: 'Velocidad de internet y latencia verificadas',
+        icon: BarChart2,
+        iconBox: 'bg-indigo-100/90 text-indigo-600',
+    },
+    {
+        label: 'Visto Bueno y Conformidad técnica UPDI aprobada',
+        icon: ShieldCheck,
+        iconBox: 'bg-fuchsia-100/90 text-fuchsia-600',
+    },
+    {
+        label: 'Cumplimiento de estándares de conectividad',
+        icon: Star,
+        iconBox: 'bg-amber-100/90 text-amber-600',
+        fillIcon: true,
+    },
+];
+
+const WORKFLOW_STEPS = [
+    {
+        step: '01',
+        title: 'Registra tu reporte mensual',
+        description:
+            'Reporta el estado operativo del servicio, adjunta evidencias y valida la velocidad desde tu institución educativa.',
+        icon: FileText,
+        badge: 'bg-violet-100 text-violet-700',
+        bar: 'from-[#d91a9c] via-[#7c2ae8] to-[#4520d6]',
+    },
+    {
+        step: '02',
+        title: 'Suscribe con firma digital',
+        description:
+            'Aplica tu firma digital registrada para emitir el oficio oficial de conformidad de manera inmediata y segura.',
+        icon: PenLine,
+        badge: 'bg-fuchsia-100 text-fuchsia-700',
+        bar: 'from-[#ed168a] to-[#a014bc]',
+    },
+    {
+        step: '03',
+        title: 'Validación técnica UPDI',
+        description:
+            'Los especialistas de la UGEL Ambo revisan, observan o aprueban cada envío y habilitan el documento PDF final.',
+        icon: FileCheck2,
+        badge: 'bg-emerald-100 text-emerald-700',
+        bar: 'from-emerald-400 to-teal-500',
+    },
+];
+
 export default function Welcome() {
     const { auth } = usePage().props;
+    const isAuthenticated = Boolean(auth.user);
 
-    const reportUrl = auth.user ? reportsIndex() : login();
-    const signatureUrl = auth.user ? signatureIndex() : login();
+    const primaryUrl = isAuthenticated ? dashboard() : login();
+    const reportUrl = isAuthenticated ? reportsIndex() : login();
+    const signatureUrl = isAuthenticated ? signatureIndex() : login();
 
     return (
         <>
             <Head title="Conformidad del Servicio de Internet - UGEL Ambo" />
 
-            {/* Contenedor Principal con Fondo Panorámico */}
-            <div className="relative flex min-h-screen w-full flex-col justify-between overflow-x-hidden bg-[#EBF4FE] text-slate-800 selection:bg-[#0866F5] selection:text-white">
-                {/* Capa de Fondo Panorámico (Paisaje educativo, montañas y ondas) */}
+            {/* Contenedor Principal con Fondo Panorámico y Paleta Unificada */}
+            <div className="relative flex min-h-screen w-full flex-col justify-between overflow-x-hidden bg-[#f6f3fc] text-slate-800 selection:bg-[#7c2ae8] selection:text-white">
+                {/* Capa de Fondo Panorámico (Paisaje educativo + velos lavanda/magenta/cian) */}
                 <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 overflow-hidden"
                 >
-                    {/* Imagen de fondo panorámica */}
                     <div
-                        className="absolute inset-0 bg-cover bg-top opacity-95 sm:bg-center"
+                        className="absolute inset-0 bg-cover bg-top opacity-90 sm:bg-center"
                         style={{
                             backgroundImage: `url('/images/hero_landscape_bg.jpg')`,
                         }}
                     />
 
-                    {/* Velo blanco/celeste suave en el centro para contraste óptimo */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-white/10 via-white/80 to-white/60 backdrop-blur-[0.5px]" />
+                    {/* Velo institucional luminoso lavanda-perla para lectura cristalina */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-[#f8f2ff]/60 via-[#f6f2fd]/88 to-[#ece9ff]/92 backdrop-blur-[1px]" />
 
-                    {/* Resplandor ambiental */}
-                    <div className="absolute top-1/3 left-1/3 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-white/70 blur-3xl" />
+                    {/* Destellos ambientales inspirados en el login */}
+                    <div className="absolute -top-24 -left-24 h-[420px] w-[420px] rounded-full bg-[#ed168a]/12 blur-3xl" />
+                    <div className="absolute top-1/4 left-1/3 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-white/75 blur-3xl" />
+                    <div className="absolute right-0 bottom-0 h-[420px] w-[420px] rounded-full bg-[#4520d6]/10 blur-3xl" />
+                    <div className="absolute top-12 right-12 h-64 w-64 rounded-full bg-cyan-400/12 blur-3xl" />
 
-                    {/* Ondas decorativas Wi-Fi en la esquina superior derecha */}
+                    {/* Ondas decorativas Wi-Fi en esquina superior derecha */}
                     <svg
-                        className="absolute -top-6 -right-6 h-80 w-80 text-[#168BFF]/20"
+                        className="absolute -top-6 -right-6 h-80 w-80 text-[#7c2ae8]/12"
                         viewBox="0 0 100 100"
                         fill="none"
                         stroke="currentColor"
-                        strokeWidth="3.5"
+                        strokeWidth="3.2"
                         strokeLinecap="round"
                     >
                         <path d="M 12 36 A 48 48 0 0 1 88 36" />
@@ -64,384 +126,466 @@ export default function Welcome() {
                     </svg>
                 </div>
 
-                {/* Contenido Centrado */}
-                <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between p-3.5 sm:p-5 lg:p-6">
+                {/* Contenido Principal Centrado */}
+                <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6">
                     {/* A. Encabezado Institucional Flotante */}
                     <header className="w-full">
-                        <nav className="flex items-center justify-between gap-4 rounded-2xl border border-white/95 bg-white/90 px-4 py-2.5 shadow-lg shadow-blue-900/5 backdrop-blur-md sm:rounded-full sm:px-6 sm:py-3">
+                        <nav className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-violet-200/70 bg-white/88 px-4 py-2.5 shadow-[0_10px_32px_-14px_rgba(76,29,149,0.16)] backdrop-blur-xl sm:flex-nowrap sm:rounded-full sm:px-6">
                             {/* Identidad Institucional UGEL Ambo */}
-                            <div className="flex items-center gap-3">
+                            <Link
+                                href="/"
+                                className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-600"
+                            >
                                 <div className="relative shrink-0">
-                                    <img
-                                        src="/Logo-Circular.png"
-                                        alt="Logo Oficial UGEL Ambo"
-                                        className="h-10 w-10 rounded-full object-contain shadow-xs ring-2 ring-blue-500/20 sm:h-11 sm:w-11"
-                                    />
+                                    <div className="rounded-full bg-white p-0.5 shadow-sm ring-2 ring-violet-500/20 transition-transform duration-200 group-hover:scale-105">
+                                        <img
+                                            src="/Logo-Circular.png"
+                                            alt="Logo Oficial UGEL Ambo"
+                                            className="h-9 w-9 rounded-full object-contain sm:h-10 sm:w-10"
+                                        />
+                                    </div>
                                     <span className="absolute -right-0.5 -bottom-0.5 h-3 w-3 rounded-full border-2 border-white bg-[#08BE80]" />
                                 </div>
                                 <div>
                                     <div className="flex items-center gap-2">
-                                        <span className="text-sm font-black tracking-tight text-[#102A6B] sm:text-base">
+                                        <span className="text-sm font-black tracking-tight text-[#1b104e] sm:text-base">
                                             UGEL Ambo
                                         </span>
-                                        <span className="rounded-full bg-[#7139F5] px-2.5 py-0.5 text-[10px] font-black tracking-wider text-white uppercase shadow-xs">
+                                        <span className="rounded-full bg-gradient-to-r from-[#a014bc] to-[#4520d6] px-2.5 py-0.5 text-[10px] font-black tracking-wider text-white uppercase shadow-xs">
                                             UPDI
                                         </span>
                                     </div>
-                                    <p className="text-[11px] font-medium text-[#4B5E80] sm:text-xs">
+                                    <p className="text-[11px] font-medium text-slate-500 sm:text-xs">
                                         Conectividad & Conformidad Digital
                                     </p>
                                 </div>
+                            </Link>
+
+                            {/* Enlaces rápidos discretos en escritorio */}
+                            <div className="hidden items-center gap-6 text-xs font-semibold text-slate-600 md:flex">
+                                <a
+                                    href="#proceso"
+                                    className="transition-colors hover:text-violet-700"
+                                >
+                                    Cómo funciona
+                                </a>
+                                <a
+                                    href="tel:925523419"
+                                    className="inline-flex items-center gap-1.5 transition-colors hover:text-violet-700"
+                                >
+                                    <Phone className="h-3.5 w-3.5 text-violet-600" />
+                                    Soporte: 925 523 419
+                                </a>
                             </div>
 
-                            {/* Único botón de acceso a la derecha */}
+                            {/* Botón de acceso principal */}
                             <div className="flex items-center">
-                                {auth.user ? (
-                                    <Link
-                                        href={dashboard()}
-                                        className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#0866F5] via-[#1277FF] to-[#168BFF] px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-blue-500/35 transition-all duration-200 hover:shadow-xl hover:shadow-blue-500/45 hover:brightness-105 active:scale-95 sm:px-6 sm:text-sm"
-                                    >
-                                        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20 text-white">
-                                            <User className="h-3.5 w-3.5 stroke-[2.5]" />
-                                        </div>
-                                        <span>Panel Principal</span>
-                                        <ChevronRight className="h-4 w-4 stroke-[2.5] transition-transform group-hover:translate-x-0.5" />
-                                    </Link>
-                                ) : (
-                                    <Link
-                                        href={login()}
-                                        className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#0866F5] via-[#1277FF] to-[#168BFF] px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-blue-500/35 transition-all duration-200 hover:shadow-xl hover:shadow-blue-500/45 hover:brightness-105 active:scale-95 sm:px-7 sm:text-sm"
-                                    >
-                                        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#0866F5] shadow-xs">
-                                            <User className="h-3.5 w-3.5 stroke-[2.5]" />
-                                        </div>
-                                        <span>Ingresar</span>
-                                        <ChevronRight className="h-4 w-4 stroke-[2.5] transition-transform group-hover:translate-x-0.5" />
-                                    </Link>
-                                )}
+                                <Link
+                                    href={primaryUrl}
+                                    className="group inline-flex items-center gap-2.5 rounded-full bg-amber-400 px-5 py-2 text-xs font-bold text-indigo-950 shadow-md shadow-amber-500/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-amber-300 hover:shadow-lg hover:shadow-amber-500/30 active:scale-95 sm:px-6 sm:py-2.5 sm:text-sm"
+                                >
+                                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-950/10 text-indigo-950">
+                                        <User className="h-3.5 w-3.5 stroke-[2.5]" />
+                                    </span>
+                                    <span>
+                                        {isAuthenticated
+                                            ? 'Panel Principal'
+                                            : 'Ingresar'}
+                                    </span>
+                                    <ChevronRight className="h-4 w-4 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5" />
+                                </Link>
                             </div>
                         </nav>
                     </header>
 
                     {/* B. Sección Principal (Hero) */}
-                    <main className="my-auto grid items-center gap-6 py-4 lg:grid-cols-12 lg:gap-8">
-                        {/* Columna Izquierda (lg:col-span-7) con Estudiante Anclada al Margen Izquierdo e Inferior */}
-                        <div className="relative flex flex-col justify-between pb-2 lg:col-span-7 lg:min-h-[440px]">
-                            {/* Estudiante en Pantallas de Escritorio/Tablet: Anclada a la esquina inferior izquierda con máscara de degradado en la base */}
-                            <div className="pointer-events-none absolute bottom-0 left-0 z-10 hidden select-none sm:block sm:h-[400px] sm:w-[230px] lg:h-[460px] lg:w-[270px] xl:h-[490px] xl:w-[290px]">
-                                <img
-                                    src="/images/student_girl_hq.png"
-                                    alt="Estudiante escolar de UGEL Ambo con tableta"
-                                    className="h-full w-full [mask-image:linear-gradient(to_bottom,black_85%,transparent_100%)] object-contain object-bottom drop-shadow-2xl"
+                    <main className="my-auto space-y-10 py-8 lg:space-y-12 lg:py-10">
+                        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+                            {/* Columna Izquierda (Hero + Estudiante + Accesos Rápidos) */}
+                            <div className="relative flex flex-col justify-between pb-1 lg:col-span-7 lg:min-h-[470px]">
+                                {/* Halo suave detrás de la estudiante en escritorio */}
+                                <div
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute bottom-12 left-4 hidden h-64 w-64 rounded-full bg-gradient-to-tr from-[#ed168a]/15 via-[#7c2ae8]/15 to-cyan-300/20 blur-2xl lg:block"
                                 />
-                            </div>
 
-                            {/* Estudiante en Móviles (< 640px): Visible con degradado suave en la base */}
-                            <div className="pointer-events-none relative mx-auto -mb-2 h-64 w-52 select-none sm:hidden">
-                                <img
-                                    src="/images/student_girl_hq.png"
-                                    alt="Estudiante escolar de UGEL Ambo"
-                                    className="h-full w-full [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] object-contain object-bottom drop-shadow-xl"
-                                />
-                            </div>
-
-                            {/* Bloque Superior: Insignia, Título y Descripción (con padding izquierdo en desktop para no tapar la niña) */}
-                            <div className="relative z-20 space-y-3 text-center sm:space-y-3.5 sm:pl-[200px] sm:text-left lg:pl-[230px] xl:pl-[250px]">
-                                {/* 1. Insignia oficial de conectividad */}
-                                <div className="inline-flex w-fit items-center gap-2 self-center rounded-full border border-blue-200/90 bg-white/95 px-3.5 py-1 text-xs font-bold text-[#102A6B] shadow-xs backdrop-blur-xs sm:self-start">
-                                    <span className="relative flex h-2.5 w-2.5">
-                                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#08BE80] opacity-75" />
-                                        <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#08BE80]" />
-                                    </span>
-                                    <span>
-                                        UGEL Ambo • Sistema Oficial de
-                                        Conectividad
-                                    </span>
+                                {/* Estudiante en Escritorio */}
+                                <div className="pointer-events-none absolute bottom-0 left-0 z-10 hidden select-none lg:block lg:h-[455px] lg:w-[255px] xl:h-[490px] xl:w-[285px]">
+                                    <img
+                                        src="/images/student_girl_hq.png"
+                                        alt="Estudiante escolar de UGEL Ambo con tableta"
+                                        className="h-full w-full [mask-image:linear-gradient(to_bottom,black_84%,transparent_100%)] object-contain object-bottom drop-shadow-[0_20px_28px_rgba(36,17,163,0.18)]"
+                                    />
                                 </div>
 
-                                {/* 2. Título principal en mayúsculas con Wi-Fi */}
-                                <div className="space-y-1">
-                                    <h1 className="text-3xl leading-[1.12] font-black tracking-tight sm:text-4xl lg:text-[42px]">
-                                        <span className="block text-[#102A6B]">
+                                {/* Estudiante en Móviles */}
+                                <div className="pointer-events-none relative mx-auto -mb-2 h-52 w-44 select-none sm:h-64 sm:w-52 lg:hidden">
+                                    <img
+                                        src="/images/student_girl_hq.png"
+                                        alt="Estudiante escolar de UGEL Ambo"
+                                        className="h-full w-full [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] object-contain object-bottom drop-shadow-xl"
+                                    />
+                                </div>
+
+                                {/* Bloque Superior: Insignia, Título, Descripción y CTAs */}
+                                <div className="relative z-20 space-y-4 text-center lg:pl-[230px] lg:text-left xl:pl-[260px]">
+                                    {/* Insignia oficial */}
+                                    <div className="inline-flex w-fit items-center gap-2 rounded-full border border-violet-200/80 bg-white/95 px-3.5 py-1 text-xs font-bold text-[#24116b] shadow-xs backdrop-blur-xs">
+                                        <span className="relative flex h-2.5 w-2.5">
+                                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#08BE80] opacity-75" />
+                                            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#08BE80]" />
+                                        </span>
+                                        <span>
+                                            UGEL Ambo · Plataforma Oficial de
+                                            Conectividad
+                                        </span>
+                                    </div>
+
+                                    {/* Título principal */}
+                                    <h1 className="text-3xl leading-[1.09] font-black tracking-tight sm:text-4xl xl:text-[44px]">
+                                        <span className="block text-[#1b104e]">
                                             CONFORMIDAD DEL
                                         </span>
-                                        <span className="block text-[#168BFF]">
+                                        <span className="block bg-gradient-to-r from-[#7c2ae8] to-[#4520d6] bg-clip-text text-transparent">
                                             SERVICIO DE
                                         </span>
-                                        <span className="mt-1.5 inline-flex items-center gap-2.5">
-                                            <span className="rounded-xl bg-gradient-to-r from-[#7139F5] via-[#7B3FE4] to-[#8C52FF] px-4 py-1 font-black tracking-wider text-white shadow-xl shadow-[#7139F5]/40">
+                                        <span className="mt-2 inline-flex items-center gap-3">
+                                            <span className="rounded-2xl bg-gradient-to-r from-[#ed168a] via-[#a014bc] to-[#4520d6] px-4 py-1 font-black tracking-wider text-white shadow-[0_14px_30px_-8px_rgba(124,42,232,0.55)] ring-1 ring-white/25">
                                                 INTERNET
                                             </span>
-                                            <Wifi className="h-8 w-8 stroke-[2.75] text-[#168BFF]" />
+                                            <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-violet-200/80 bg-white/90 text-[#7c2ae8] shadow-sm">
+                                                <Wifi className="h-6 w-6 stroke-[2.5]" />
+                                            </span>
                                         </span>
                                     </h1>
+
+                                    {/* Descripción */}
+                                    <p className="mx-auto max-w-lg text-sm leading-relaxed font-medium text-slate-600 lg:mx-0">
+                                        Plataforma oficial para la emisión,
+                                        validación técnica UPDI y suscripción
+                                        digital mensual del servicio de internet
+                                        de las Instituciones Educativas de la
+                                        provincia de Ambo.
+                                    </p>
+
+                                    {/* Acciones Principales en Hero */}
+                                    <div className="flex flex-wrap items-center justify-center gap-3 pt-1 lg:justify-start">
+                                        <Link
+                                            href={primaryUrl}
+                                            className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#8b18a8] via-[#5e1ec7] to-[#391cc2] px-5 py-2.5 text-xs font-bold text-white shadow-[0_10px_24px_-6px_rgba(94,30,199,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#9c1ab8] hover:via-[#6b24d9] hover:to-[#4423d4] hover:shadow-[0_14px_28px_-6px_rgba(94,30,199,0.6)] active:scale-95 sm:text-sm"
+                                        >
+                                            <span>
+                                                {isAuthenticated
+                                                    ? 'Ir a mi Panel'
+                                                    : 'Ingresar al Sistema'}
+                                            </span>
+                                            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                                        </Link>
+
+                                        <a
+                                            href="#proceso"
+                                            className="inline-flex items-center gap-1.5 rounded-xl border border-violet-200/80 bg-white/90 px-4 py-2.5 text-xs font-semibold text-[#2a146b] shadow-xs backdrop-blur-sm transition-all duration-200 hover:border-violet-300 hover:bg-white sm:text-sm"
+                                        >
+                                            <Sparkles className="h-3.5 w-3.5 text-violet-600" />
+                                            <span>Ver proceso</span>
+                                        </a>
+                                    </div>
                                 </div>
 
-                                {/* 5. Descripción oficial */}
-                                <p className="max-w-xl text-xs leading-relaxed font-medium text-[#334E68] sm:text-[13px]">
-                                    Plataforma oficial para la emisión,
-                                    validación técnica UPDI y suscripción
-                                    digital mensual del servicio de internet de
-                                    las Instituciones Educativas de la provincia
-                                    de Ambo.
+                                {/* Tarjetas Rápidas de Módulos (alineadas a la estética limpia del panel) */}
+                                <div className="relative z-20 grid grid-cols-1 gap-3 pt-6 sm:grid-cols-3 lg:pl-14">
+                                    <Link
+                                        href={reportUrl}
+                                        className="group flex items-center justify-between gap-2 rounded-2xl border border-violet-200/75 bg-white/92 p-3 shadow-[0_8px_24px_-12px_rgba(76,29,149,0.16)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-violet-300 hover:bg-white hover:shadow-lg"
+                                    >
+                                        <div className="flex items-center gap-2.5">
+                                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-700 transition-colors duration-200 group-hover:bg-violet-600 group-hover:text-white">
+                                                <FileText className="h-4 w-4" />
+                                            </div>
+                                            <div className="text-left">
+                                                <p className="text-xs font-bold text-[#1b104e]">
+                                                    Reporte
+                                                </p>
+                                                <p className="text-[10px] font-medium text-slate-500">
+                                                    Mensual IE
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-violet-50 text-violet-400 transition-all group-hover:translate-x-0.5 group-hover:bg-violet-100 group-hover:text-violet-700">
+                                            <ChevronRight className="h-3.5 w-3.5 stroke-[2.5]" />
+                                        </div>
+                                    </Link>
+
+                                    <Link
+                                        href={reportUrl}
+                                        className="group flex items-center justify-between gap-2 rounded-2xl border border-violet-200/75 bg-white/92 p-3 shadow-[0_8px_24px_-12px_rgba(76,29,149,0.16)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-white hover:shadow-lg"
+                                    >
+                                        <div className="flex items-center gap-2.5">
+                                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 transition-colors duration-200 group-hover:bg-emerald-600 group-hover:text-white">
+                                                <CheckCircle2 className="h-4 w-4" />
+                                            </div>
+                                            <div className="text-left">
+                                                <p className="text-xs font-bold text-[#1b104e]">
+                                                    Validación
+                                                </p>
+                                                <p className="text-[10px] font-medium text-slate-500">
+                                                    UPDI Ambo
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-emerald-500 transition-all group-hover:translate-x-0.5 group-hover:bg-emerald-100 group-hover:text-emerald-700">
+                                            <ChevronRight className="h-3.5 w-3.5 stroke-[2.5]" />
+                                        </div>
+                                    </Link>
+
+                                    <Link
+                                        href={signatureUrl}
+                                        className="group flex items-center justify-between gap-2 rounded-2xl border border-violet-200/75 bg-white/92 p-3 shadow-[0_8px_24px_-12px_rgba(76,29,149,0.16)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-fuchsia-300 hover:bg-white hover:shadow-lg"
+                                    >
+                                        <div className="flex items-center gap-2.5">
+                                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-fuchsia-100 text-fuchsia-700 transition-colors duration-200 group-hover:bg-fuchsia-600 group-hover:text-white">
+                                                <PenLine className="h-4 w-4" />
+                                            </div>
+                                            <div className="text-left">
+                                                <p className="text-xs font-bold text-[#1b104e]">
+                                                    Firma
+                                                </p>
+                                                <p className="text-[10px] font-medium text-slate-500">
+                                                    Digital PDF
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-fuchsia-50 text-fuchsia-400 transition-all group-hover:translate-x-0.5 group-hover:bg-fuchsia-100 group-hover:text-fuchsia-700">
+                                            <ChevronRight className="h-3.5 w-3.5 stroke-[2.5]" />
+                                        </div>
+                                    </Link>
+                                </div>
+                            </div>
+
+                            {/* Columna Derecha: Tarjeta de Auditoría, Telemetría Router y Mesa de Ayuda */}
+                            <div className="w-full space-y-4 lg:col-span-5">
+                                {/* C. Panel de Auditoría de Red y Conectividad */}
+                                <div className="overflow-hidden rounded-2xl border border-violet-200/80 bg-white/95 shadow-[0_18px_42px_-16px_rgba(59,23,130,0.18)] backdrop-blur-md">
+                                    {/* Encabezado con degradado signature del login */}
+                                    <div className="relative overflow-hidden bg-gradient-to-r from-[#8b1696] via-[#5f1cc2] to-[#2c1598] px-4 py-3.5 text-white sm:px-5">
+                                        <div
+                                            aria-hidden="true"
+                                            className="pointer-events-none absolute -top-8 -right-8 h-24 w-24 rounded-full bg-cyan-300/20 blur-xl"
+                                        />
+                                        <div className="relative flex items-center justify-between gap-2">
+                                            <div className="flex items-center gap-3">
+                                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-amber-300 backdrop-blur-sm">
+                                                    <Globe className="h-4.5 w-4.5 stroke-[2]" />
+                                                </div>
+                                                <div>
+                                                    <h2 className="text-xs font-bold tracking-tight text-white sm:text-sm">
+                                                        Auditoría de Red y
+                                                        Conectividad
+                                                    </h2>
+                                                    <p className="text-[10px] font-medium text-white/75 sm:text-xs">
+                                                        UGEL Ambo · Región
+                                                        Huánuco
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#08BE80] px-3 py-1 text-[10px] font-extrabold tracking-wide text-white shadow-sm shadow-emerald-950/20 sm:text-[11px]">
+                                                <Check className="h-3 w-3 stroke-[3]" />
+                                                VERIFICADO
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    {/* Indicador de cumplimiento */}
+                                    <div className="border-b border-violet-100/80 bg-[#faf8fe] px-4 py-2.5 sm:px-5">
+                                        <div className="mb-1.5 flex items-center justify-between text-[11px]">
+                                            <span className="font-semibold text-slate-600">
+                                                Estándar de conformidad mensual
+                                            </span>
+                                            <span className="font-bold text-violet-700">
+                                                4 / 4 criterios
+                                            </span>
+                                        </div>
+                                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-violet-100">
+                                            <div className="h-full w-full rounded-full bg-gradient-to-r from-[#ed168a] via-[#7c2ae8] to-[#08BE80]" />
+                                        </div>
+                                    </div>
+
+                                    {/* Filas de verificación */}
+                                    <div className="space-y-2 p-3.5 sm:p-4">
+                                        {AUDIT_CHECKS.map((item) => {
+                                            const Icon = item.icon;
+
+                                            return (
+                                                <div
+                                                    key={item.label}
+                                                    className="flex items-center gap-3 rounded-xl border border-violet-100/80 bg-[#fbfaff] p-2.5 transition-colors hover:border-violet-200 hover:bg-violet-50/50"
+                                                >
+                                                    <div
+                                                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${item.iconBox}`}
+                                                    >
+                                                        <Icon
+                                                            className={`h-4 w-4 ${item.fillIcon ? 'fill-amber-400 text-amber-500' : ''}`}
+                                                        />
+                                                    </div>
+                                                    <span className="flex-1 text-xs font-semibold text-slate-700">
+                                                        {item.label}
+                                                    </span>
+                                                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#08BE80]" />
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+
+                                {/* D. Panel de Estado del Router Institucional */}
+                                <div className="relative overflow-hidden rounded-2xl border border-violet-400/25 bg-gradient-to-r from-[#341273] via-[#2b147d] to-[#1b0f56] p-3.5 text-white shadow-[0_14px_32px_-12px_rgba(36,17,163,0.45)] sm:p-4">
+                                    <div
+                                        aria-hidden="true"
+                                        className="pointer-events-none absolute -right-8 -bottom-8 h-28 w-28 rounded-full bg-fuchsia-500/20 blur-2xl"
+                                    />
+                                    <div className="relative flex items-center justify-between gap-3">
+                                        <div className="flex items-center gap-3">
+                                            <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-cyan-300 backdrop-blur-sm">
+                                                <Wifi className="h-5 w-5 animate-pulse" />
+                                                <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#2b147d] bg-[#08BE80]" />
+                                            </div>
+                                            <div>
+                                                <div className="flex items-center gap-2">
+                                                    <span className="text-xs font-bold text-white sm:text-sm">
+                                                        Router Institucional
+                                                    </span>
+                                                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-400/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+                                                        <span className="h-1.5 w-1.5 animate-ping rounded-full bg-emerald-400" />
+                                                        En línea
+                                                    </span>
+                                                </div>
+                                                <p className="mt-0.5 text-[10px] font-medium text-white/70 sm:text-[11px]">
+                                                    Fibra Óptica · Ancho de
+                                                    Banda Garantizado
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <div className="shrink-0 text-right">
+                                            <span className="inline-block rounded-lg border border-amber-300/35 bg-amber-400/15 px-3 py-1 font-mono text-xs font-black tracking-tight text-amber-300 sm:text-sm">
+                                                100 Mbps
+                                            </span>
+                                            <p className="mt-0.5 text-[9px] font-bold tracking-wider text-white/55 uppercase">
+                                                Simétrico
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* E. Barra de Soporte Técnico */}
+                                <div className="flex items-center justify-between gap-2 rounded-2xl border border-amber-300/75 bg-gradient-to-r from-amber-50/95 via-[#fffdf6] to-amber-50/80 px-4 py-2.5 text-xs shadow-xs transition-all hover:border-amber-400 hover:shadow-sm">
+                                    <a
+                                        href="tel:925523419"
+                                        className="flex items-center gap-2.5 font-bold text-slate-800 transition-colors hover:text-amber-800"
+                                    >
+                                        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-400/25 text-amber-700">
+                                            <Phone className="h-3.5 w-3.5" />
+                                        </span>
+                                        <span>
+                                            Mesa de Ayuda UPDI:{' '}
+                                            <strong className="text-[#1b104e]">
+                                                925 523 419
+                                            </strong>
+                                        </span>
+                                    </a>
+                                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold text-amber-800 sm:text-xs">
+                                        <Clock className="h-3 w-3" />
+                                        Lun - Vie
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* F. Flujo Institucional en 3 Pasos (estética limpia idéntica al panel) */}
+                        <section
+                            id="proceso"
+                            className="scroll-mt-6 rounded-3xl border border-violet-200/70 bg-white/85 p-5 shadow-[0_12px_36px_-18px_rgba(76,29,149,0.14)] backdrop-blur-md sm:p-6"
+                        >
+                            <div className="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+                                <div>
+                                    <span className="text-[10px] font-extrabold tracking-[0.16em] text-violet-600 uppercase">
+                                        Proceso Digital Simplificado
+                                    </span>
+                                    <h2 className="mt-1 text-base font-black tracking-tight text-[#1b104e] sm:text-lg">
+                                        ¿Cómo emitir tu conformidad mensual?
+                                    </h2>
+                                </div>
+                                <p className="text-xs font-medium text-slate-500">
+                                    Trazabilidad completa desde la I.E. hasta la
+                                    aprobación UPDI
                                 </p>
                             </div>
 
-                            {/* D. Tres Tarjetas de Funcionalidades Horizontales */}
-                            {/* En desktop inician en sm:pl-12 lg:pl-14 para solaparse suavemente con la base de la estudiante tal como en la Imagen 1 original */}
-                            <div className="relative z-20 grid grid-cols-1 gap-2.5 pt-4 sm:grid-cols-3 sm:pl-10 lg:pl-14">
-                                {/* Tarjeta 1: Reporte */}
-                                <Link
-                                    href={reportUrl}
-                                    className="group flex items-center justify-between gap-2 rounded-2xl border border-blue-100/90 bg-white/95 p-3 shadow-md shadow-blue-900/5 transition-all duration-200 hover:scale-[1.02] hover:border-blue-200 hover:bg-white hover:shadow-lg"
-                                >
-                                    <div className="flex items-center gap-2.5">
-                                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EAF2FF] text-[#0866F5] transition-colors group-hover:bg-[#0866F5] group-hover:text-white">
-                                            <FileText className="h-4 w-4" />
-                                        </div>
-                                        <div className="text-left">
-                                            <p className="text-xs font-bold text-[#102A6B]">
-                                                Reporte
-                                            </p>
-                                            <p className="text-[10px] font-medium text-slate-500">
-                                                Mensual
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-50 text-slate-400 transition-colors group-hover:bg-blue-50 group-hover:text-[#0866F5]">
-                                        <ChevronRight className="h-3.5 w-3.5 stroke-[2.5]" />
-                                    </div>
-                                </Link>
+                            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                                {WORKFLOW_STEPS.map((item) => {
+                                    const Icon = item.icon;
 
-                                {/* Tarjeta 2: Validación */}
-                                <Link
-                                    href={reportUrl}
-                                    className="group flex items-center justify-between gap-2 rounded-2xl border border-emerald-100/90 bg-white/95 p-3 shadow-md shadow-blue-900/5 transition-all duration-200 hover:scale-[1.02] hover:border-emerald-200 hover:bg-white hover:shadow-lg"
-                                >
-                                    <div className="flex items-center gap-2.5">
-                                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E6F8F0] text-[#08BE80] transition-colors group-hover:bg-[#08BE80] group-hover:text-white">
-                                            <CheckCircle2 className="h-4 w-4" />
-                                        </div>
-                                        <div className="text-left">
-                                            <p className="text-xs font-bold text-[#102A6B]">
-                                                Validación
-                                            </p>
-                                            <p className="text-[10px] font-medium text-slate-500">
-                                                UPDI Ambo
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-50 text-slate-400 transition-colors group-hover:bg-emerald-50 group-hover:text-[#08BE80]">
-                                        <ChevronRight className="h-3.5 w-3.5 stroke-[2.5]" />
-                                    </div>
-                                </Link>
-
-                                {/* Tarjeta 3: Firma */}
-                                <Link
-                                    href={signatureUrl}
-                                    className="group flex items-center justify-between gap-2 rounded-2xl border border-purple-100/90 bg-white/95 p-3 shadow-md shadow-blue-900/5 transition-all duration-200 hover:scale-[1.02] hover:border-purple-200 hover:bg-white hover:shadow-lg"
-                                >
-                                    <div className="flex items-center gap-2.5">
-                                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F3EEFF] text-[#7139F5] transition-colors group-hover:bg-[#7139F5] group-hover:text-white">
-                                            <PenLine className="h-4 w-4" />
-                                        </div>
-                                        <div className="text-left">
-                                            <p className="text-xs font-bold text-[#102A6B]">
-                                                Firma
-                                            </p>
-                                            <p className="text-[10px] font-medium text-slate-500">
-                                                Digital
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-50 text-slate-400 transition-colors group-hover:bg-purple-50 group-hover:text-[#7139F5]">
-                                        <ChevronRight className="h-3.5 w-3.5 stroke-[2.5]" />
-                                    </div>
-                                </Link>
-                            </div>
-                        </div>
-
-                        {/* Columna Derecha: Auditoría de Red, Router Institucional y Soporte (lg:col-span-5) */}
-                        <div className="space-y-3.5 lg:col-span-5">
-                            {/* C. Panel de Auditoría de Red y Conectividad */}
-                            <div className="overflow-hidden rounded-2xl border border-blue-100/80 bg-white shadow-xl shadow-blue-950/5">
-                                {/* Encabezado azul marino degradado */}
-                                <div className="flex items-center justify-between bg-gradient-to-r from-[#0C1E4E] via-[#102A6B] to-[#123078] px-4 py-3.5 text-white sm:px-5">
-                                    <div className="flex items-center gap-3">
-                                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-blue-400/20 bg-blue-500/20 text-[#168BFF]">
-                                            <Globe className="h-4.5 w-4.5 stroke-[2]" />
-                                        </div>
-                                        <div>
-                                            <h3 className="text-xs font-bold tracking-tight text-white sm:text-sm">
-                                                Auditoría de Red y Conectividad
+                                    return (
+                                        <div
+                                            key={item.step}
+                                            className="group relative overflow-hidden rounded-2xl border border-violet-100 bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-violet-200 hover:shadow-md"
+                                        >
+                                            <div className="mb-3 flex items-center justify-between">
+                                                <span
+                                                    className={`flex h-9 w-9 items-center justify-center rounded-xl ${item.badge}`}
+                                                >
+                                                    <Icon className="h-4.5 w-4.5" />
+                                                </span>
+                                                <span className="font-mono text-xs font-black tracking-widest text-violet-300">
+                                                    PASO {item.step}
+                                                </span>
+                                            </div>
+                                            <h3 className="text-sm font-bold text-[#1b104e]">
+                                                {item.title}
                                             </h3>
-                                            <p className="text-[10px] font-normal text-blue-200/80 sm:text-xs">
-                                                UGEL Ambo • Región Huánuco
+                                            <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+                                                {item.description}
                                             </p>
+                                            <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-violet-50">
+                                                <div
+                                                    className={`h-full w-2/3 rounded-full bg-gradient-to-r transition-all duration-300 group-hover:w-full ${item.bar}`}
+                                                />
+                                            </div>
                                         </div>
-                                    </div>
-                                    {/* Indicador VERIFICADO verde */}
-                                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#08BE80] px-3.5 py-1 text-[11px] font-extrabold text-white shadow-sm shadow-emerald-500/30">
-                                        <Check className="h-3.5 w-3.5 stroke-[3]" />
-                                        VERIFICADO
-                                    </span>
-                                </div>
-
-                                {/* Filas de verificación con estados */}
-                                <div className="space-y-2.5 p-3.5 sm:p-4">
-                                    {/* Fila 1 */}
-                                    <div className="flex items-center gap-3 rounded-xl bg-[#F8FAFC] p-2.5 transition-colors hover:bg-blue-50/40">
-                                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F5EEFD] text-[#7139F5]">
-                                            <FileText className="h-4 w-4" />
-                                        </div>
-                                        <span className="flex-1 text-xs font-semibold text-[#1E293B]">
-                                            Acta mensual emitida y firmada por
-                                            Dirección IE
-                                        </span>
-                                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#08BE80]" />
-                                    </div>
-
-                                    {/* Fila 2 */}
-                                    <div className="flex items-center gap-3 rounded-xl bg-[#F8FAFC] p-2.5 transition-colors hover:bg-blue-50/40">
-                                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#EBF3FF] text-[#0866F5]">
-                                            <BarChart2 className="h-4 w-4" />
-                                        </div>
-                                        <span className="flex-1 text-xs font-semibold text-[#1E293B]">
-                                            Velocidad de internet y latencia
-                                            verificadas
-                                        </span>
-                                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#08BE80]" />
-                                    </div>
-
-                                    {/* Fila 3 */}
-                                    <div className="flex items-center gap-3 rounded-xl bg-[#F8FAFC] p-2.5 transition-colors hover:bg-blue-50/40">
-                                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#FFF0F0] text-[#EF4444]">
-                                            <ShieldCheck className="h-4 w-4" />
-                                        </div>
-                                        <span className="flex-1 text-xs font-semibold text-[#1E293B]">
-                                            Visto Bueno y Conformidad técnica
-                                            UPDI aprobada
-                                        </span>
-                                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#08BE80]" />
-                                    </div>
-
-                                    {/* Fila 4 */}
-                                    <div className="flex items-center gap-3 rounded-xl bg-[#F8FAFC] p-2.5 transition-colors hover:bg-blue-50/40">
-                                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#FFFBEB] text-[#F59E0B]">
-                                            <Star className="h-4 w-4 fill-amber-400 text-amber-500" />
-                                        </div>
-                                        <span className="flex-1 text-xs font-semibold text-[#1E293B]">
-                                            Cumplimiento de estándares de
-                                            conectividad
-                                        </span>
-                                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#08BE80]" />
-                                    </div>
-                                </div>
+                                    );
+                                })}
                             </div>
-
-                            {/* E. Panel de Estado del Router Institucional */}
-                            <div className="flex items-center justify-between rounded-2xl border border-blue-900/40 bg-gradient-to-r from-[#081538] via-[#0C1F4E] to-[#0E2562] p-3 text-white shadow-xl shadow-blue-950/20 sm:p-3.5">
-                                <div className="flex items-center gap-3">
-                                    <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-400/30 bg-blue-600/25 text-[#168BFF]">
-                                        <Wifi className="h-5 w-5 animate-pulse" />
-                                        <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-[#08BE80] shadow-xs shadow-emerald-400" />
-                                    </div>
-                                    <div>
-                                        <div className="flex items-center gap-2">
-                                            <span className="text-xs font-bold text-white sm:text-sm">
-                                                Router Institucional
-                                            </span>
-                                            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#08BE80]">
-                                                <span className="h-1.5 w-1.5 animate-ping rounded-full bg-[#08BE80]" />
-                                                En línea
-                                            </span>
-                                        </div>
-                                        <p className="text-[10px] font-normal text-blue-200/70 sm:text-[11px]">
-                                            Fibra Óptica - Ancho de Banda
-                                            Garantizado
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div className="text-right">
-                                    <span className="inline-block rounded-lg border border-blue-400/30 bg-[#0B2B62] px-3 py-1 font-mono text-xs font-black tracking-tight text-[#168BFF] shadow-xs sm:text-sm">
-                                        100 Mbps
-                                    </span>
-                                    <p className="mt-0.5 text-[9px] font-bold tracking-wider text-blue-300/60 uppercase">
-                                        Simétrico
-                                    </p>
-                                </div>
-                            </div>
-
-                            {/* F. Barra de Soporte Técnico */}
-                            <div className="flex items-center justify-between rounded-2xl border border-[#FFBD26]/70 bg-[#FFFDF6] px-4 py-2.5 text-xs shadow-xs transition-colors hover:border-[#FFBD26] hover:bg-[#FFFDF0]">
-                                <a
-                                    href="tel:925523419"
-                                    className="flex items-center gap-2 font-bold text-slate-800 transition-colors hover:text-[#B45309]"
-                                >
-                                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-100 text-[#D97706]">
-                                        <Phone className="h-3.5 w-3.5" />
-                                    </div>
-                                    <span>Mesa de Ayuda UPDI: 925 523 419</span>
-                                </a>
-                                <span className="rounded-full bg-[#FEF3C7] px-2.5 py-0.5 text-[10px] font-bold text-[#B45309] sm:text-xs">
-                                    Lun - Vie
-                                </span>
-                            </div>
-                        </div>
+                        </section>
                     </main>
 
-                    {/* G. Pie de Página (Footer) */}
-                    <footer className="w-full pt-4">
-                        <div className="relative overflow-hidden rounded-2xl border border-blue-900/50 bg-[#071333] px-5 py-3.5 text-white shadow-xl">
-                            {/* Formas onduladas decorativas vectoriales en azul y violeta */}
-                            <div
-                                aria-hidden="true"
-                                className="pointer-events-none absolute inset-0 opacity-40"
-                            >
-                                <svg
-                                    className="absolute -bottom-4 left-0 h-16 w-1/2 text-[#0866F5]"
-                                    viewBox="0 0 600 120"
-                                    preserveAspectRatio="none"
-                                >
-                                    <path
-                                        d="M0,40 C150,10 350,90 600,30 L600,120 L0,120 Z"
-                                        fill="currentColor"
-                                    />
-                                </svg>
-                                <svg
-                                    className="absolute right-0 -bottom-3 h-16 w-1/2 text-[#7139F5]"
-                                    viewBox="0 0 600 120"
-                                    preserveAspectRatio="none"
-                                >
-                                    <path
-                                        d="M0,30 C200,90 400,10 600,40 L600,120 L0,120 Z"
-                                        fill="currentColor"
-                                    />
-                                </svg>
-                            </div>
-
-                            {/* Contenido en dos columnas */}
-                            <div className="relative z-10 flex flex-col items-center justify-between gap-2 text-center sm:flex-row sm:text-left">
+                    {/* G. Pie de página institucional */}
+                    <footer className="mt-4 rounded-2xl border border-violet-200/60 bg-white/75 px-5 py-4 backdrop-blur-md">
+                        <div className="flex flex-col gap-3 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
+                            <div className="flex items-center justify-center gap-3 sm:justify-start">
+                                <img
+                                    src="/Logo-Circular.png"
+                                    alt=""
+                                    className="size-9 rounded-full bg-white object-contain p-0.5 ring-1 ring-violet-200"
+                                />
                                 <div>
-                                    <p className="text-xs font-bold text-white">
-                                        © 2026 UGEL Ambo
+                                    <p className="text-xs font-bold text-[#1b104e]">
+                                        UGEL Ambo · Unidad de Planeamiento y
+                                        Desarrollo Institucional
                                     </p>
-                                    <p className="text-[11px] font-medium text-blue-200/80">
-                                        Jordan Brandon Ayala Romero
-                                    </p>
-                                </div>
-
-                                <div className="hidden h-7 w-[1px] bg-blue-800/60 sm:block" />
-
-                                <div className="sm:text-right">
-                                    <p className="text-xs font-bold text-white">
-                                        Unidad de Gestión Educativa Local
-                                    </p>
-                                    <p className="text-[11px] font-medium text-blue-200/80">
-                                        Sistema de Conformidad de Internet
+                                    <p className="mt-0.5 text-xs text-slate-500">
+                                        Sistema Oficial de Conformidad de
+                                        Internet
                                     </p>
                                 </div>
+                            </div>
+                            <div className="text-xs leading-relaxed text-slate-500 sm:text-right">
+                                <p className="font-medium text-slate-600">
+                                    Provincia de Ambo · Región Huánuco
+                                </p>
+                                <p>
+                                    © {new Date().getFullYear()} · Jordan
+                                    Brandon Ayala Romero
+                                </p>
                             </div>
                         </div>
                     </footer>

@@ -80,3 +80,54 @@ test('administrators can open the main and UPDI dashboards', function () {
         ->has('reports.data')
         ->has('filters'));
 });
+
+test('dashboard provides live overview metrics scoped by role', function () {
+    $this->travelTo(now()->setDate(2026, 11, 4)->startOfDay());
+
+    $admin = User::factory()->create(['role' => 'admin']);
+    $director = User::factory()->create(['role' => 'director']);
+    $assignedInstitution = EducationalInstitution::create(['name' => 'I.E. Asignada', 'is_active' => true]);
+    $otherInstitution = EducationalInstitution::create(['name' => 'I.E. Externa', 'is_active' => true]);
+    $director->institutions()->attach($assignedInstitution);
+
+    ReportPeriod::create([
+        'month' => 11,
+        'year' => 2026,
+        'start_date' => '2026-11-01',
+        'end_date' => '2026-11-10',
+        'is_active' => true,
+    ]);
+
+    MonthlyReport::create([
+        'institution_id' => $assignedInstitution->id,
+        'user_id' => $director->id,
+        'month' => 11,
+        'year' => 2026,
+        'status' => 'approved',
+        'service_state' => 'operative',
+    ]);
+    MonthlyReport::create([
+        'institution_id' => $otherInstitution->id,
+        'user_id' => $admin->id,
+        'month' => 11,
+        'year' => 2026,
+        'status' => 'pending',
+        'service_state' => 'operative',
+    ]);
+
+    $this->actingAs($admin)->get(route('dashboard'))->assertOk()->assertInertia(fn (Assert $page) => $page
+        ->component('dashboard')
+        ->where('overview.totalReports', 2)
+        ->where('overview.approvedReports', 1)
+        ->where('overview.pendingReports', 1)
+        ->where('overview.totalInstitutions', 2)
+        ->where('overview.activePeriod.month', 'Noviembre')
+        ->where('overview.activePeriod.daysRemaining', 6));
+
+    $this->actingAs($director)->get(route('dashboard'))->assertOk()->assertInertia(fn (Assert $page) => $page
+        ->component('dashboard')
+        ->where('overview.totalReports', 1)
+        ->where('overview.approvedReports', 1)
+        ->where('overview.pendingReports', 0)
+        ->where('overview.totalInstitutions', 1));
+});

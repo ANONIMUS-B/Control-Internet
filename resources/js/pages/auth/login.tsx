@@ -1,7 +1,6 @@
 import { Form, Head } from '@inertiajs/react';
-import { Wifi, Mail, Lock } from 'lucide-react';
+import { Lock, Mail } from 'lucide-react';
 import InputError from '@/components/input-error';
-import PasskeyVerify from '@/components/passkey-verify';
 import PasswordInput from '@/components/password-input';
 import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
@@ -9,7 +8,6 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { register } from '@/routes';
 import { store } from '@/routes/login';
 import { request } from '@/routes/password';
 
@@ -23,28 +21,23 @@ export default function Login({ status, canResetPassword }: Props) {
         <>
             <Head title="Iniciar Sesión" />
 
-            {/* ✅ YA NO ES NECESARIO EL LOGO AQUÍ PORQUE ESTÁ EN EL LAYOUT */}
-            {/* El logo, título y descripción ahora vienen del layout AuthSimpleLayout */}
-
-            <PasskeyVerify />
-
             <Form
                 {...store.form()}
                 resetOnSuccess={['password']}
-                className="flex flex-col gap-6"
+                className="flex flex-col gap-3.5"
             >
                 {({ processing, errors }) => (
                     <>
-                        <div className="grid gap-6">
-                            <div className="grid gap-2">
+                        <div className="grid gap-3.5">
+                            <div className="group grid gap-1.5">
                                 <Label
                                     htmlFor="email"
-                                    className="text-neutral-700 dark:text-neutral-300"
+                                    className="text-xs font-semibold text-white/95"
                                 >
                                     Correo electrónico
                                 </Label>
                                 <div className="relative">
-                                    <Mail className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+                                    <Mail className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-white/70 transition-colors group-focus-within:text-amber-300" />
                                     <Input
                                         id="email"
                                         type="email"
@@ -54,32 +47,35 @@ export default function Login({ status, canResetPassword }: Props) {
                                         tabIndex={1}
                                         autoComplete="email"
                                         placeholder="ejemplo@ugelambo.gob.pe"
-                                        className="border-purple-200/50 pl-10 focus:border-purple-500 focus:ring-purple-500/20 dark:border-purple-800/50"
+                                        className="login-input h-11 rounded-xl border-white/25 bg-white/14 pl-10 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition-all placeholder:text-white/60 hover:border-white/40 focus-visible:border-amber-300 focus-visible:bg-white/20 focus-visible:ring-2 focus-visible:ring-amber-300/30 dark:bg-white/14"
                                     />
                                 </div>
-                                <InputError message={errors.email} />
+                                <InputError
+                                    message={errors.email}
+                                    className="rounded-lg bg-rose-950/60 px-2.5 py-1 text-xs font-medium text-rose-100 ring-1 ring-rose-300/30"
+                                />
                             </div>
 
-                            <div className="grid gap-2">
+                            <div className="group grid gap-1.5">
                                 <div className="flex items-center">
                                     <Label
                                         htmlFor="password"
-                                        className="text-neutral-700 dark:text-neutral-300"
+                                        className="text-xs font-semibold text-white/95"
                                     >
                                         Contraseña
                                     </Label>
                                     {canResetPassword && (
                                         <TextLink
                                             href={request()}
-                                            className="ml-auto text-sm text-purple-600 hover:text-purple-700 dark:text-purple-400 dark:hover:text-purple-300"
+                                            className="ml-auto text-xs font-medium text-amber-200 hover:text-white"
                                             tabIndex={5}
                                         >
                                             ¿Olvidaste tu contraseña?
                                         </TextLink>
                                     )}
                                 </div>
-                                <div className="relative">
-                                    <Lock className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+                                <div className="relative [&_button]:text-white/75 [&_button:hover]:text-amber-200">
+                                    <Lock className="pointer-events-none absolute top-1/2 left-3.5 z-10 h-4 w-4 -translate-y-1/2 text-white/70 transition-colors group-focus-within:text-amber-300" />
                                     <PasswordInput
                                         id="password"
                                         name="password"
@@ -87,22 +83,25 @@ export default function Login({ status, canResetPassword }: Props) {
                                         tabIndex={2}
                                         autoComplete="current-password"
                                         placeholder="••••••••"
-                                        className="border-purple-200/50 pl-10 focus:border-purple-500 focus:ring-purple-500/20 dark:border-purple-800/50"
+                                        className="login-input h-11 rounded-xl border-white/25 bg-white/14 pl-10 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition-all placeholder:text-white/60 hover:border-white/40 focus-visible:border-amber-300 focus-visible:bg-white/20 focus-visible:ring-2 focus-visible:ring-amber-300/30 dark:bg-white/14"
                                     />
                                 </div>
-                                <InputError message={errors.password} />
+                                <InputError
+                                    message={errors.password}
+                                    className="rounded-lg bg-rose-950/60 px-2.5 py-1 text-xs font-medium text-rose-100 ring-1 ring-rose-300/30"
+                                />
                             </div>
 
-                            <div className="flex items-center space-x-3">
+                            <div className="flex items-center space-x-2.5">
                                 <Checkbox
                                     id="remember"
                                     name="remember"
                                     tabIndex={3}
-                                    className="border-purple-300 data-[state=checked]:border-purple-600 data-[state=checked]:bg-purple-600"
+                                    className="border-white/70 bg-white/15 data-[state=checked]:border-amber-400 data-[state=checked]:bg-amber-400 data-[state=checked]:text-indigo-950"
                                 />
                                 <Label
                                     htmlFor="remember"
-                                    className="text-sm text-neutral-600 dark:text-neutral-400"
+                                    className="cursor-pointer text-sm text-white/90"
                                 >
                                     Recordarme
                                 </Label>
@@ -110,7 +109,7 @@ export default function Login({ status, canResetPassword }: Props) {
 
                             <Button
                                 type="submit"
-                                className="mt-4 w-full rounded-xl bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 py-2.5 font-medium text-white shadow-lg shadow-purple-500/25 transition-all duration-300 hover:from-blue-700 hover:via-purple-700 hover:to-pink-700 hover:shadow-purple-500/40"
+                                className="h-11 w-full cursor-pointer rounded-xl bg-amber-400 font-bold text-indigo-950 shadow-[0_10px_24px_-6px_rgba(251,191,36,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-amber-300 hover:shadow-[0_14px_28px_-6px_rgba(251,191,36,0.55)] focus-visible:ring-white active:scale-[0.98]"
                                 tabIndex={4}
                                 disabled={processing}
                                 data-test="login-button"
@@ -120,19 +119,26 @@ export default function Login({ status, canResetPassword }: Props) {
                             </Button>
                         </div>
 
-                        <div className="text-center text-sm text-neutral-600 dark:text-neutral-400">
-                            ¿No tienes una cuenta? - Comunicate con 925523419
-                            {/* <TextLink href={register()} tabIndex={5} className="font-medium text-purple-600 hover:text-purple-700 dark:text-purple-400 dark:hover:text-purple-300">
-                                Regístrate
-                            </TextLink> */}
+                        <div className="text-center text-sm text-white/85">
+                            <p>¿Necesitas una cuenta o ayuda para ingresar?</p>
+                            <p className="mt-1">
+                                Comunícate con{' '}
+                                <span className="font-semibold text-white">
+                                    Soporte Informático
+                                </span>{' '}
+                                al{' '}
+                                <span className="font-semibold text-amber-200">
+                                    925 523 419
+                                </span>
+                            </p>
                         </div>
 
                         {/* Footer */}
-                        <div className="mt-2 border-t border-purple-200/30 pt-4 dark:border-purple-800/30">
-                            <p className="text-center text-xs text-neutral-400 dark:text-neutral-500">
+                        <div className="border-t border-white/20 pt-3">
+                            <p className="text-center text-xs text-white/80">
                                 UGEL Ambo · Sistema de Conformidad de Internet
                             </p>
-                            <p className="mt-0.5 text-center text-[10px] text-neutral-400/60 dark:text-neutral-500/60">
+                            <p className="mt-0.5 text-center text-[10px] text-white/65">
                                 v1.0 · {new Date().getFullYear()}
                             </p>
                         </div>
@@ -141,7 +147,7 @@ export default function Login({ status, canResetPassword }: Props) {
             </Form>
 
             {status && (
-                <div className="mb-4 text-center text-sm font-medium text-green-600">
+                <div className="mt-4 text-center text-sm font-medium text-emerald-200">
                     {status}
                 </div>
             )}

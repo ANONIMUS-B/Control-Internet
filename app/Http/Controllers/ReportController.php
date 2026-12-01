@@ -618,12 +618,24 @@ class ReportController extends Controller
     /**
      * Panel de administración UPDI con paginación
      */
-    public function adminIndex(Request $request) // ✅ Ya tiene tipo
+    public function adminIndex(Request $request): Response
     {
         $query = MonthlyReport::with(['user', 'institution'])->latest();
 
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
+        if ($request->filled('search')) {
+            $search = trim((string) $request->search);
+            $query->where(function ($q) use ($search) {
+                $q->where('office_number', 'like', "%{$search}%")
+                    ->orWhereHas('institution', function ($instQuery) use ($search) {
+                        $instQuery->where('name', 'like', "%{$search}%")
+                            ->orWhere('modular_code', 'like', "%{$search}%")
+                            ->orWhere('district', 'like', "%{$search}%");
+                    })
+                    ->orWhereHas('user', function ($userQuery) use ($search) {
+                        $userQuery->where('name', 'like', "%{$search}%")
+                            ->orWhere('email', 'like', "%{$search}%");
+                    });
+            });
         }
 
         if ($request->filled('month')) {
@@ -638,8 +650,67 @@ class ReportController extends Controller
             $query->where('institution_id', (int) $request->institution_id);
         }
 
+        if ($request->filled('signature')) {
+            if ($request->signature === 'active') {
+                $query->whereHas('user', function ($userQuery) {
+                    $userQuery->where('signature_active', true)
+                        ->whereNotNull('signature_path')
+                        ->where('signature_path', '!=', '');
+                });
+            } elseif ($request->signature === 'inactive') {
+                $query->where(function ($q) {
+                    $q->whereDoesntHave('user')
+                        ->orWhereHas('user', function ($userQuery) {
+                            $userQuery->where('signature_active', false)
+                                ->orWhereNull('signature_path')
+                                ->orWhere('signature_path', '');
+                        });
+                });
+            }
+        }
+
+        $statusCounts = (clone $query)
+            ->without(['user', 'institution'])
+            ->reorder()
+            ->selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
+        $withActiveSignature = (clone $query)
+            ->without(['user', 'institution'])
+            ->whereHas('user', function ($userQuery) {
+                $userQuery->where('signature_active', true)
+                    ->whereNotNull('signature_path')
+                    ->where('signature_path', '!=', '');
+            })
+            ->count();
+
+        $summary = [
+            'total' => (int) $statusCounts->sum(),
+            'pending' => (int) ($statusCounts['pending'] ?? 0),
+            'approved' => (int) ($statusCounts['approved'] ?? 0),
+            'observed' => (int) ($statusCounts['observed'] ?? 0),
+            'rejected' => (int) ($statusCounts['rejected'] ?? 0),
+            'withActiveSignature' => $withActiveSignature,
+        ];
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
         $perPage = (int) $request->input('per_page', 10);
         $reports = $query->paginate($perPage)->withQueryString();
+
+        $reports->getCollection()->transform(function (MonthlyReport $report): MonthlyReport {
+            $reportUser = $report->user;
+
+            if ($reportUser instanceof User) {
+                $isSignatureActive = (bool) ($reportUser->signature_active && filled($reportUser->signature_path));
+                $reportUser->setAttribute('signature_is_active', $isSignatureActive);
+            }
+
+            return $report;
+        });
 
         $institutions = EducationalInstitution::orderBy('name')->get(['id', 'name', 'modular_code']);
 
@@ -656,19 +727,22 @@ class ReportController extends Controller
             'rejected' => 'Rechazado',
         ];
 
-        return inertia('Admin/Dashboard', [
+        return Inertia::render('Admin/Dashboard', [
             'reports' => $reports,
+            'summary' => $summary,
             'filters' => [
+                'search' => $request->input('search'),
                 'status' => $request->input('status'),
                 'month' => $request->input('month'),
                 'year' => $request->input('year'),
                 'institution_id' => $request->input('institution_id'),
+                'signature' => $request->input('signature'),
                 'per_page' => $perPage,
             ],
             'institutions' => $institutions,
             'months' => $months,
             'statuses' => $statuses,
-            'currentYear' => date('Y'),
+            'currentYear' => (int) date('Y'),
         ]);
     }
 

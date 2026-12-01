@@ -214,7 +214,7 @@ export default function BulkExport({
         observed:
             'bg-amber-100 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-500/25',
         pending:
-            'bg-blue-100 dark:bg-blue-500/15 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-500/25',
+            'bg-violet-100 dark:bg-violet-500/15 text-violet-700 dark:text-violet-400 border-violet-200 dark:border-violet-500/25',
         rejected:
             'bg-rose-100 dark:bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-200 dark:border-rose-500/25',
     };
@@ -256,9 +256,9 @@ export default function BulkExport({
             <Head title="Exportar Reportes en Lote" />
 
             <div className="p-4 md:p-6" style={{ fontSize: '11px' }}>
-                <div className="mx-auto w-full max-w-7xl space-y-4">
+                <div className="mx-auto w-full max-w-none space-y-4">
                     {/* ===== HEADER ===== */}
-                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
                             <div className="flex items-center gap-3">
                                 <Link
@@ -282,7 +282,7 @@ export default function BulkExport({
                             <button
                                 onClick={exportSelected}
                                 disabled={selectedCount === 0 || isExporting}
-                                className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 px-4 py-2.5 text-[11px] font-medium text-white shadow-lg shadow-blue-500/20 transition-all hover:scale-105 hover:from-blue-600 hover:to-indigo-700 hover:shadow-blue-500/40 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
+                                className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-600 px-4 py-2.5 text-[11px] font-medium text-white shadow-lg shadow-violet-500/20 transition-all hover:scale-105 hover:from-violet-600 hover:to-indigo-700 hover:shadow-violet-500/40 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
                             >
                                 {isExporting ? (
                                     <>
@@ -332,19 +332,19 @@ export default function BulkExport({
 
                     {/* ===== BARRA DE PROGRESO ===== */}
                     {isExporting && (
-                        <div className="animate-in rounded-2xl border border-gray-200 bg-white p-4 shadow-sm slide-in-from-top dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                        <div className="animate-in rounded-2xl border border-gray-200 bg-white p-4 shadow-sm slide-in-from-top dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                             <div className="flex items-center justify-between text-[11px]">
                                 <span className="flex items-center gap-2 text-gray-600 dark:text-neutral-400">
-                                    <Loader2 className="h-4 w-4 animate-spin text-blue-500" />
+                                    <Loader2 className="h-4 w-4 animate-spin text-violet-500" />
                                     Generando PDFs...
                                 </span>
-                                <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400">
+                                <span className="text-[11px] font-bold text-violet-600 dark:text-violet-400">
                                     {progress}%
                                 </span>
                             </div>
                             <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-gray-200 dark:bg-white/5">
                                 <div
-                                    className="h-1.5 rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 transition-all duration-500"
+                                    className="h-1.5 rounded-full bg-gradient-to-r from-violet-500 to-indigo-600 transition-all duration-500"
                                     style={{ width: `${progress}%` }}
                                 />
                             </div>
@@ -352,20 +352,20 @@ export default function BulkExport({
                     )}
 
                     {/* ===== FILTROS ===== */}
-                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                         <div className="flex flex-wrap items-center gap-2">
                             <div className="relative min-w-[120px] flex-1">
                                 <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400 dark:text-neutral-500" />
                                 <input
                                     type="text"
                                     placeholder="Buscar IE..."
-                                    className="w-full rounded-xl border-2 border-gray-200 bg-white py-2 pr-3 pl-9 text-[11px] text-gray-900 transition-all outline-none placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white dark:placeholder:text-neutral-500"
+                                    className="w-full rounded-xl border-2 border-gray-200 bg-white py-2 pr-3 pl-9 text-[11px] text-gray-900 transition-all outline-none placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white dark:placeholder:text-neutral-500"
                                     value={search}
                                     onChange={(e) => setSearch(e.target.value)}
                                 />
                             </div>
 
-                            <div className="flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 transition-all focus-within:border-blue-500/50 hover:bg-gray-100 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10">
+                            <div className="flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 transition-all focus-within:border-violet-500/50 hover:bg-gray-100 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10">
                                 <CalendarDays className="h-4 w-4 text-gray-400 dark:text-neutral-400" />
                                 <select
                                     value={monthFilter}
@@ -385,7 +385,7 @@ export default function BulkExport({
                                 </select>
                             </div>
 
-                            <div className="flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 transition-all focus-within:border-blue-500/50 hover:bg-gray-100 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10">
+                            <div className="flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 transition-all focus-within:border-violet-500/50 hover:bg-gray-100 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10">
                                 <input
                                     type="number"
                                     value={yearFilter}
@@ -397,7 +397,7 @@ export default function BulkExport({
                                 />
                             </div>
 
-                            <div className="flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 transition-all focus-within:border-blue-500/50 hover:bg-gray-100 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10">
+                            <div className="flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 transition-all focus-within:border-violet-500/50 hover:bg-gray-100 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10">
                                 <Filter className="h-4 w-4 text-gray-400 dark:text-neutral-400" />
                                 <select
                                     value={statusFilter}
@@ -416,7 +416,7 @@ export default function BulkExport({
 
                             <button
                                 onClick={applyFilters}
-                                className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 px-4 py-2.5 text-[11px] font-medium text-white shadow-lg shadow-blue-500/20 transition-all hover:scale-105 hover:from-blue-600 hover:to-indigo-700 hover:shadow-blue-500/40 active:scale-95"
+                                className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-600 px-4 py-2.5 text-[11px] font-medium text-white shadow-lg shadow-violet-500/20 transition-all hover:scale-105 hover:from-violet-600 hover:to-indigo-700 hover:shadow-violet-500/40 active:scale-95"
                             >
                                 <Search className="h-4 w-4" /> Filtrar
                             </button>
@@ -436,7 +436,7 @@ export default function BulkExport({
                         <div className="mt-3 flex items-center justify-between border-t border-gray-200 pt-3 dark:border-white/10">
                             <button
                                 onClick={selectAll}
-                                className="flex items-center gap-2 text-[11px] text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+                                className="flex items-center gap-2 text-[11px] text-violet-600 transition-colors hover:text-violet-700 dark:text-violet-400 dark:hover:text-violet-300"
                             >
                                 {selectedCount === totalCount &&
                                 totalCount > 0 ? (
@@ -458,7 +458,7 @@ export default function BulkExport({
                     </div>
 
                     {/* ===== TABLA ===== */}
-                    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                         <div className="overflow-x-auto">
                             <table className="w-full text-[11px]">
                                 <thead className="bg-gray-50 dark:bg-white/5">
@@ -472,7 +472,7 @@ export default function BulkExport({
                                                     totalCount > 0
                                                 }
                                                 onChange={selectAll}
-                                                className="h-4 w-4 rounded border-gray-300 bg-white text-blue-600 focus:ring-2 focus:ring-blue-500 dark:border-white/20 dark:bg-slate-900"
+                                                className="h-4 w-4 rounded border-gray-300 bg-white text-violet-600 focus:ring-2 focus:ring-violet-500 dark:border-white/20 dark:bg-slate-900"
                                             />
                                         </th>
                                         <th className="px-4 py-3 text-left text-[11px] font-semibold tracking-wider text-gray-500 uppercase dark:text-neutral-400">
@@ -514,7 +514,7 @@ export default function BulkExport({
                                                                     report.id,
                                                                 )
                                                             }
-                                                            className="h-4 w-4 rounded border-gray-300 bg-white text-blue-600 focus:ring-2 focus:ring-blue-500 dark:border-white/20 dark:bg-slate-900"
+                                                            className="h-4 w-4 rounded border-gray-300 bg-white text-violet-600 focus:ring-2 focus:ring-violet-500 dark:border-white/20 dark:bg-slate-900"
                                                         />
                                                     </td>
                                                     <td className="px-4 py-3">
@@ -598,7 +598,7 @@ export default function BulkExport({
 
                     {/* ===== FOOTER ===== */}
                     {totalCount > 0 && (
-                        <div className="flex flex-col items-center justify-between gap-2 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-[11px] text-gray-500 sm:flex-row dark:border-white/10 dark:bg-slate-800/50 dark:text-neutral-400">
+                        <div className="flex flex-col items-center justify-between gap-2 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-[11px] text-gray-500 sm:flex-row dark:border-white/10 dark:bg-[#211d2c]/80 dark:text-neutral-400">
                             <span>{totalCount} reporte(s) encontrados</span>
                             <span className="flex items-center gap-2">
                                 <Printer className="h-4 w-4" />

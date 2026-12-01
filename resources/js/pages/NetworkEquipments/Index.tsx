@@ -135,7 +135,7 @@ export default function Index({
     const hasActiveFilters = search || selectedStatus;
 
     const inputClass =
-        'w-full rounded-xl border-2 border-gray-200 dark:border-white/10 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all py-2 px-3 text-[11px] bg-white dark:bg-slate-900 text-gray-900 dark:text-white outline-none placeholder:text-gray-400 dark:placeholder:text-neutral-500';
+        'w-full rounded-xl border-2 border-gray-200 dark:border-white/10 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-all py-2 px-3 text-[11px] bg-white dark:bg-slate-900 text-gray-900 dark:text-white outline-none placeholder:text-gray-400 dark:placeholder:text-neutral-500';
 
     const getStatusColor = (status: string) => {
         if (status === 'OPERATIVO') {
@@ -170,9 +170,9 @@ export default function Index({
             <Head title="Equipos de Red" />
 
             <div className="p-4 md:p-6" style={{ fontSize: '11px' }}>
-                <div className="mx-auto w-full max-w-7xl space-y-4">
+                <div className="mx-auto w-full max-w-none space-y-4">
                     {/* ===== HEADER ===== */}
-                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
                             <div className="flex items-center gap-3">
                                 <div className="rounded-xl border border-purple-200 bg-purple-100 p-2 dark:border-purple-500/20 dark:bg-purple-500/20">
@@ -190,9 +190,9 @@ export default function Index({
                             </div>
                             <div className="flex items-center gap-2">
                                 {isDirector && (
-                                    <div className="flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 dark:border-blue-500/20 dark:bg-blue-500/10">
-                                        <Building2 className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
-                                        <span className="text-[11px] text-blue-600 dark:text-blue-400">
+                                    <div className="flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50 px-3 py-1.5 dark:border-violet-500/20 dark:bg-violet-500/10">
+                                        <Building2 className="h-3.5 w-3.5 text-violet-600 dark:text-violet-400" />
+                                        <span className="text-[11px] text-violet-600 dark:text-violet-400">
                                             {institutionCount} institución(es)
                                             asignada(s)
                                         </span>
@@ -209,7 +209,7 @@ export default function Index({
                                 )}
                                 {/* <button
                                     onClick={handleExport}
-                                    className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white rounded-xl text-[11px] font-medium transition-all shadow-lg shadow-blue-500/20 hover:shadow-blue-500/40 hover:scale-105 active:scale-95"
+                                    className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-violet-500 to-violet-600 hover:from-violet-600 hover:to-violet-700 text-white rounded-xl text-[11px] font-medium transition-all shadow-lg shadow-violet-500/20 hover:shadow-violet-500/40 hover:scale-105 active:scale-95"
                                 >
                                     <Download className="w-4 h-4" />
                                     Exportar
@@ -269,7 +269,7 @@ export default function Index({
                         ].map((stat, index) => (
                             <div
                                 key={index}
-                                className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl"
+                                className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl"
                             >
                                 <div className="flex items-center justify-between">
                                     <div>
@@ -310,7 +310,7 @@ export default function Index({
 
                     {/* ===== FILTROS ===== */}
                     {showFilters && (
-                        <div className="animate-in rounded-2xl border border-gray-200 bg-white p-4 shadow-sm duration-200 slide-in-from-top dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                        <div className="animate-in rounded-2xl border border-gray-200 bg-white p-4 shadow-sm duration-200 slide-in-from-top dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                             <div className="mb-3 flex items-center justify-between">
                                 <h3 className="flex items-center gap-1.5 text-[11px] font-semibold text-gray-800 dark:text-slate-200">
                                     <Filter className="h-3.5 w-3.5 text-purple-600" />
@@ -382,7 +382,7 @@ export default function Index({
                     )}
 
                     {/* ===== TABLA DE EQUIPOS ===== */}
-                    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-[11px]">
                                 <thead className="bg-gray-50 dark:bg-white/5">
@@ -477,7 +477,7 @@ export default function Index({
                                                                             equipment.id,
                                                                         )
                                                                     }
-                                                                    className="rounded-lg border border-blue-200 bg-blue-100 p-1.5 text-blue-700 transition-all hover:scale-110 hover:bg-blue-200 active:scale-95 dark:border-blue-500/20 dark:bg-blue-500/15 dark:text-blue-400 dark:hover:bg-blue-500/25"
+                                                                    className="rounded-lg border border-violet-200 bg-violet-100 p-1.5 text-violet-700 transition-all hover:scale-110 hover:bg-violet-200 active:scale-95 dark:border-violet-500/20 dark:bg-violet-500/15 dark:text-violet-400 dark:hover:bg-violet-500/25"
                                                                     title="Editar"
                                                                 >
                                                                     <Edit2 className="h-3.5 w-3.5" />

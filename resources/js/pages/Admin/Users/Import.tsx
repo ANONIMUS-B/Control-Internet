@@ -140,7 +140,7 @@ export default function Import({
             <div className="p-4 md:p-6" style={{ fontSize: '11px' }}>
                 <div className="mx-auto w-full max-w-4xl space-y-4">
                     {/* ===== HEADER ===== */}
-                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
                             <div className="flex items-center gap-3">
                                 <div className="rounded-xl border border-purple-200 bg-purple-100 p-2 dark:border-purple-500/20 dark:bg-purple-500/20">
@@ -200,7 +200,7 @@ export default function Import({
                     )}
 
                     {/* ===== FORMULARIO ===== */}
-                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                         <form onSubmit={submit} className="space-y-4">
                             {/* ===== INFORMACIÓN IMPORTANTE ===== */}
                             <div className="rounded-xl border border-purple-200 bg-purple-50 p-4 dark:border-purple-500/20 dark:bg-purple-500/10">
@@ -374,7 +374,7 @@ export default function Import({
                     </div>
 
                     {/* ===== EJEMPLO DE FORMATO ===== */}
-                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                         <h3 className="mb-2 text-[11px] font-semibold text-gray-700 dark:text-neutral-300">
                             📋 Formato del archivo:
                         </h3>
@@ -430,7 +430,7 @@ export default function Import({
                                             maria@ugelambo.gob.pe
                                         </td>
                                         <td className="p-2">
-                                            <span className="rounded-full border border-blue-200 bg-blue-100 px-2 py-0.5 text-[11px] text-blue-700 dark:border-blue-500/20 dark:bg-blue-500/20 dark:text-blue-400">
+                                            <span className="rounded-full border border-violet-200 bg-violet-100 px-2 py-0.5 text-[11px] text-violet-700 dark:border-violet-500/20 dark:bg-violet-500/20 dark:text-violet-400">
                                                 especialista
                                             </span>
                                         </td>

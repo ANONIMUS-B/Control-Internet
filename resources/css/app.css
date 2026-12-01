@@ -7,6 +7,14 @@
 
 @custom-variant dark (&:is(.dark *));
 
+.login-input:-webkit-autofill,
+.login-input:-webkit-autofill:hover,
+.login-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: white;
+    -webkit-box-shadow: 0 0 0 1000px #6251a5 inset;
+    caret-color: white;
+}
+
 @supports not (color: oklch(0.5 0 0)) {
     .bg-gradient-to-r {
         --tw-gradient-position: to right;
@@ -72,74 +80,74 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
+    --background: #f8f6fc;
     --foreground: oklch(0.145 0 0);
     --card: oklch(1 0 0);
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
+    --primary: #6336b5;
     --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
+    --secondary: #f3effb;
+    --secondary-foreground: #2e1869;
+    --muted: #f3effb;
+    --muted-foreground: #635b78;
+    --accent: #efe8fb;
+    --accent-foreground: #321873;
     --destructive: oklch(0.577 0.245 27.325);
     --destructive-foreground: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.87 0 0);
+    --border: #e7dff5;
+    --input: #e4dcf2;
+    --ring: #8b5cf6;
     --chart-1: oklch(0.646 0.222 41.116);
     --chart-2: oklch(0.6 0.118 184.704);
     --chart-3: oklch(0.398 0.07 227.392);
     --chart-4: oklch(0.828 0.189 84.429);
     --chart-5: oklch(0.769 0.188 70.08);
     --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
+    --sidebar: #efeaf8;
     --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary: #6336b5;
     --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.87 0 0);
+    --sidebar-accent: #e9e1f7;
+    --sidebar-accent-foreground: #2e1869;
+    --sidebar-border: #e5dcf3;
+    --sidebar-ring: #8b5cf6;
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
+    --background: #141120;
     --foreground: oklch(0.985 0 0);
-    --card: oklch(0.145 0 0);
+    --card: #1d192b;
     --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.145 0 0);
+    --popover: #1a1627;
     --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.985 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
+    --primary: #c8b2f4;
+    --primary-foreground: #221434;
+    --secondary: #262038;
     --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
+    --muted: #241f35;
+    --muted-foreground: #a89fc2;
+    --accent: #2b2440;
     --accent-foreground: oklch(0.985 0 0);
     --destructive: oklch(0.396 0.141 25.723);
     --destructive-foreground: oklch(0.637 0.237 25.331);
-    --border: oklch(0.269 0 0);
-    --input: oklch(0.269 0 0);
-    --ring: oklch(0.439 0 0);
+    --border: #2e2842;
+    --input: #2e2842;
+    --ring: #9876d2;
     --chart-1: oklch(0.488 0.243 264.376);
     --chart-2: oklch(0.696 0.17 162.48);
     --chart-3: oklch(0.769 0.188 70.08);
     --chart-4: oklch(0.627 0.265 303.9);
     --chart-5: oklch(0.645 0.246 16.439);
-    --sidebar: oklch(0.205 0 0);
+    --sidebar: #100d1a;
     --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.985 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-primary: #c8b2f4;
+    --sidebar-primary-foreground: #221434;
+    --sidebar-accent: #27213a;
     --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(0.269 0 0);
-    --sidebar-ring: oklch(0.439 0 0);
+    --sidebar-border: #2d2740;
+    --sidebar-ring: #9876d2;
 }
 
 @layer base {
@@ -174,10 +182,130 @@
     background: rgba(156, 163, 175, 0.45);
 }
 
+/* Barra lateral limpia y luminosa en armonía natural con el lienzo y los acentos del login */
+[data-sidebar='sidebar'] {
+    color: #1e1b2e;
+    background-color: #ffffff;
+    background-image:
+        radial-gradient(
+            circle at 0% 0%,
+            rgba(168, 85, 247, 0.085) 0%,
+            rgba(168, 85, 247, 0) 46%
+        ),
+        radial-gradient(
+            circle at 100% 100%,
+            rgba(237, 22, 138, 0.05) 0%,
+            rgba(237, 22, 138, 0) 46%
+        ),
+        linear-gradient(180deg, #ffffff 0%, #fcfaff 100%);
+    --sidebar-foreground: #1e1b2e;
+    --sidebar-accent: rgba(124, 58, 237, 0.08);
+    --sidebar-accent-foreground: #3b1782;
+    --sidebar-border: rgba(139, 92, 246, 0.14);
+    --sidebar-ring: rgba(124, 58, 237, 0.45);
+}
+
+[data-sidebar='sidebar']:not([data-mobile='true']) {
+    border-radius: 1rem;
+    border: 1px solid rgba(139, 92, 246, 0.14);
+    box-shadow:
+        0 10px 30px -16px rgba(76, 29, 149, 0.12),
+        0 1px 3px rgba(76, 29, 149, 0.04),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+}
+
+.dark [data-sidebar='sidebar'] {
+    color: #f4f2fa;
+    background-color: #1b1729;
+    background-image:
+        radial-gradient(
+            circle at 0% 0%,
+            rgba(139, 92, 246, 0.14) 0%,
+            rgba(139, 92, 246, 0) 44%
+        ),
+        radial-gradient(
+            circle at 100% 100%,
+            rgba(237, 22, 138, 0.07) 0%,
+            rgba(237, 22, 138, 0) 44%
+        ),
+        linear-gradient(180deg, #1d192c 0%, #171324 100%);
+    --sidebar-foreground: #f4f2fa;
+    --sidebar-accent: rgba(167, 139, 250, 0.14);
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: rgba(255, 255, 255, 0.09);
+}
+
+.dark [data-sidebar='sidebar']:not([data-mobile='true']) {
+    border-color: rgba(255, 255, 255, 0.09);
+    box-shadow:
+        0 18px 40px -18px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Lienzo principal integrado de forma natural con la paleta del login y sidebar */
+[data-slot='sidebar-inset'] {
+    background-color: #f8f6fc;
+    background-image:
+        radial-gradient(
+            circle at 6% 0%,
+            rgba(110, 24, 189, 0.055) 0%,
+            rgba(110, 24, 189, 0) 36%
+        ),
+        radial-gradient(
+            circle at 96% 4%,
+            rgba(237, 22, 138, 0.04) 0%,
+            rgba(237, 22, 138, 0) 34%
+        ),
+        radial-gradient(
+            circle at 86% 96%,
+            rgba(56, 189, 248, 0.04) 0%,
+            rgba(56, 189, 248, 0) 38%
+        );
+}
+
+@media (min-width: 768px) {
+    [data-slot='sidebar-inset'] {
+        border: 1px solid rgba(110, 24, 189, 0.11);
+        border-radius: 1rem;
+        box-shadow:
+            0 14px 36px -20px rgba(36, 17, 163, 0.16),
+            inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+    }
+}
+
+.dark [data-slot='sidebar-inset'] {
+    background-color: #151221;
+    background-image:
+        radial-gradient(
+            circle at 8% 0%,
+            rgba(110, 24, 189, 0.14) 0%,
+            rgba(110, 24, 189, 0) 38%
+        ),
+        radial-gradient(
+            circle at 94% 6%,
+            rgba(237, 22, 138, 0.07) 0%,
+            rgba(237, 22, 138, 0) 34%
+        ),
+        radial-gradient(
+            circle at 84% 96%,
+            rgba(56, 189, 248, 0.05) 0%,
+            rgba(56, 189, 248, 0) 38%
+        );
+}
+
+@media (min-width: 768px) {
+    .dark [data-slot='sidebar-inset'] {
+        border-color: rgba(255, 255, 255, 0.08);
+        box-shadow:
+            0 18px 40px -20px rgba(0, 0, 0, 0.6),
+            inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+    }
+}
+
 /* Scrollbar específico para el Sidebar (ultra delgado y natural) */
 [data-slot='sidebar-content'] {
     scrollbar-width: thin;
-    scrollbar-color: rgba(156, 163, 175, 0.2) transparent;
+    scrollbar-color: rgba(109, 40, 217, 0.18) transparent;
 }
 
 [data-slot='sidebar-content']::-webkit-scrollbar {
@@ -189,10 +317,22 @@
 }
 
 [data-slot='sidebar-content']::-webkit-scrollbar-thumb {
-    background: rgba(156, 163, 175, 0.2);
+    background: rgba(109, 40, 217, 0.18);
     border-radius: 9999px;
 }
 
 [data-slot='sidebar-content']:hover::-webkit-scrollbar-thumb {
-    background: rgba(156, 163, 175, 0.4);
+    background: rgba(109, 40, 217, 0.34);
+}
+
+.dark [data-slot='sidebar-content'] {
+    scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+.dark [data-slot='sidebar-content']::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.dark [data-slot='sidebar-content']:hover::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.34);
 }

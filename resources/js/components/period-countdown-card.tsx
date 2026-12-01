@@ -96,11 +96,11 @@ export function PeriodCountdownCard({
             'bg-gradient-to-br from-amber-50/60 via-white to-orange-50/30 dark:from-amber-950/20 dark:via-slate-900/50 dark:to-orange-950/10';
     } else if (is_upcoming) {
         badgeBg =
-            'bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 border-blue-200 dark:border-blue-500/30';
-        progressGradient = 'from-blue-500 to-indigo-600';
-        cardBorder = 'border-blue-200 dark:border-blue-500/20';
+            'bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300 border-violet-200 dark:border-violet-500/30';
+        progressGradient = 'from-violet-600 to-indigo-600';
+        cardBorder = 'border-violet-200 dark:border-violet-500/25';
         cardBg =
-            'bg-gradient-to-br from-blue-50/50 via-white to-indigo-50/30 dark:from-blue-950/20 dark:via-slate-900/50 dark:to-indigo-950/10';
+            'bg-gradient-to-br from-violet-50/60 via-white to-indigo-50/40 dark:from-violet-950/25 dark:via-[#1e1a2e]/80 dark:to-indigo-950/15';
     } else if (is_past) {
         badgeBg =
             'bg-gray-100 text-gray-700 dark:bg-neutral-800 dark:text-neutral-300 border-gray-200 dark:border-white/10';
@@ -197,7 +197,7 @@ export function PeriodCountdownCard({
                                 : isWarning
                                   ? 'bg-amber-100 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400'
                                   : is_upcoming
-                                    ? 'bg-blue-100 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400'
+                                    ? 'bg-violet-100 text-violet-600 dark:bg-violet-500/20 dark:text-violet-300'
                                     : 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400'
                         }`}
                     >
@@ -304,7 +304,7 @@ export function PeriodCountdownCard({
             {/* Mensaje adicional configurado por el Administrador */}
             {message && (
                 <div className="mt-3 flex items-start gap-2 rounded-xl border border-gray-200/70 bg-white/70 p-2.5 text-[11px] text-gray-700 dark:border-white/5 dark:bg-black/20 dark:text-neutral-300">
-                    <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-500" />
+                    <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-violet-600 dark:text-violet-300" />
                     <span>{message}</span>
                 </div>
             )}

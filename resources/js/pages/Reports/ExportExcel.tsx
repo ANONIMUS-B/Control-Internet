@@ -159,7 +159,7 @@ export default function ExportExcel({
             <Head title="Exportar Reportes a Excel" />
 
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-                <div className="mx-auto w-full max-w-7xl space-y-6">
+                <div className="mx-auto w-full max-w-none space-y-6">
                     {/* Encabezado */}
                     <div className="flex items-center justify-between">
                         <div>
@@ -184,13 +184,13 @@ export default function ExportExcel({
                     </div>
 
                     {/* Tarjeta de información */}
-                    <div className="flex items-start gap-3 rounded-2xl border border-blue-200 bg-blue-50 p-4 dark:border-blue-800 dark:bg-blue-950/30">
-                        <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-blue-600 dark:text-blue-400" />
+                    <div className="flex items-start gap-3 rounded-2xl border border-violet-200 bg-violet-50 p-4 dark:border-violet-800 dark:bg-violet-950/30">
+                        <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-violet-600 dark:text-violet-400" />
                         <div>
-                            <p className="text-sm font-medium text-blue-700 dark:text-blue-300">
+                            <p className="text-sm font-medium text-violet-700 dark:text-violet-300">
                                 Exporta tus reportes en formato Excel (.xlsx)
                             </p>
-                            <p className="mt-1 text-xs text-blue-600 dark:text-blue-400">
+                            <p className="mt-1 text-xs text-violet-600 dark:text-violet-400">
                                 Puedes filtrar por mes, año, estado e
                                 institución educativa.
                             </p>
@@ -304,7 +304,7 @@ export default function ExportExcel({
                             <button
                                 onClick={exportAll}
                                 disabled={isExporting}
-                                className="flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-medium text-white transition-all hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                                className="flex items-center gap-2 rounded-xl bg-violet-600 px-6 py-2.5 text-sm font-medium text-white transition-all hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 <Download className="h-4 w-4" />
                                 Exportar Todos
@@ -328,13 +328,13 @@ export default function ExportExcel({
 
                         {/* Barra de progreso */}
                         {isExporting && (
-                            <div className="mt-4 rounded-xl border border-blue-200 bg-blue-50 p-4 dark:border-blue-800 dark:bg-blue-950/30">
+                            <div className="mt-4 rounded-xl border border-violet-200 bg-violet-50 p-4 dark:border-violet-800 dark:bg-violet-950/30">
                                 <div className="mb-2 flex items-center justify-between">
-                                    <span className="flex items-center gap-2 text-sm font-medium text-blue-700 dark:text-blue-300">
+                                    <span className="flex items-center gap-2 text-sm font-medium text-violet-700 dark:text-violet-300">
                                         <Loader2 className="h-4 w-4 animate-spin" />
                                         Generando Excel...
                                     </span>
-                                    <span className="text-sm font-bold text-blue-600 dark:text-blue-400">
+                                    <span className="text-sm font-bold text-violet-600 dark:text-violet-400">
                                         {progress}%
                                     </span>
                                 </div>
@@ -344,7 +344,7 @@ export default function ExportExcel({
                                         style={{ width: `${progress}%` }}
                                     />
                                 </div>
-                                <p className="mt-2 text-xs text-blue-600 dark:text-blue-400">
+                                <p className="mt-2 text-xs text-violet-600 dark:text-violet-400">
                                     {progress < 50
                                         ? 'Preparando datos...'
                                         : progress < 80

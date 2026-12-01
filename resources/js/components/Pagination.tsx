@@ -33,7 +33,7 @@ export function Pagination({ links, className = '' }: PaginationProps) {
 
     return (
         <nav
-            className={`flex items-center justify-between border-t border-neutral-200 px-4 py-3 sm:px-6 ${className}`}
+            className={`flex items-center justify-between border-t border-violet-200/60 px-4 py-3 sm:px-6 dark:border-white/10 ${className}`}
         >
             {/* Versión móvil */}
             <div className="flex flex-1 justify-between sm:hidden">
@@ -118,8 +118,8 @@ export function Pagination({ links, className = '' }: PaginationProps) {
                                     href={link.url || '#'}
                                     className={`relative inline-flex items-center px-4 py-2 text-sm font-semibold focus:z-20 focus:outline-offset-0 ${
                                         link.active
-                                            ? 'z-10 bg-blue-600 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600'
-                                            : 'text-neutral-900 ring-1 ring-neutral-300 ring-inset hover:bg-neutral-50 focus:outline-offset-0 dark:text-white dark:ring-neutral-700 dark:hover:bg-neutral-800'
+                                            ? 'z-10 bg-gradient-to-r from-[#6e18bd] to-[#4520d6] text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600'
+                                            : 'text-neutral-900 ring-1 ring-violet-200/80 ring-inset hover:bg-violet-50/70 focus:outline-offset-0 dark:text-white dark:ring-white/15 dark:hover:bg-violet-500/15'
                                     }`}
                                     preserveScroll
                                 >

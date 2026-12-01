@@ -22,8 +22,9 @@ class AdminStatisticsController extends Controller
         }
 
         // ✅ Obtener filtros
-        $selectedMonth = $request->input('month');
-        $selectedYear = $request->input('year', date('Y'));
+        $validated = $request->validate(['month' => 'nullable|integer|min:1|max:12', 'year' => 'nullable|integer|min:2000|max:2100']);
+        $selectedMonth = $validated['month'] ?? null;
+        $selectedYear = (int) ($validated['year'] ?? date('Y'));
 
         // ✅ 1. Estadísticas generales de reportes (con filtros)
         $query = MonthlyReport::query();
@@ -43,12 +44,12 @@ class AdminStatisticsController extends Controller
 
         // ✅ 2. Reportes por mes (últimos 12 meses o filtrados)
         $reportsByMonthQuery = MonthlyReport::select(
-            DB::raw('MONTH(created_at) as month'),
-            DB::raw('YEAR(created_at) as year'),
+            'month',
+            'year',
             DB::raw('COUNT(*) as total'),
-            DB::raw('SUM(CASE WHEN status = "approved" THEN 1 ELSE 0 END) as approved'),
-            DB::raw('SUM(CASE WHEN status = "observed" THEN 1 ELSE 0 END) as observed'),
-            DB::raw('SUM(CASE WHEN status = "pending" THEN 1 ELSE 0 END) as pending')
+            DB::raw("SUM(CASE WHEN status = 'approved' THEN 1 ELSE 0 END) as approved"),
+            DB::raw("SUM(CASE WHEN status = 'observed' THEN 1 ELSE 0 END) as observed"),
+            DB::raw("SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) as pending")
         );
 
         if ($selectedMonth) {
@@ -59,9 +60,9 @@ class AdminStatisticsController extends Controller
         }
 
         $reportsByMonth = $reportsByMonthQuery
-            ->groupBy(DB::raw('MONTH(created_at)'), DB::raw('YEAR(created_at)'))
-            ->orderBy(DB::raw('YEAR(created_at)'), 'asc')
-            ->orderBy(DB::raw('MONTH(created_at)'), 'asc')
+            ->groupBy('year', 'month')
+            ->orderBy('year')
+            ->orderBy('month')
             ->limit(12)
             ->get();
 
@@ -71,42 +72,19 @@ class AdminStatisticsController extends Controller
             9 => 'Septiembre', 10 => 'Octubre', 11 => 'Noviembre', 12 => 'Diciembre',
         ];
 
-        $reportsByMonthFormatted = $reportsByMonth->map(function ($item) use ($months) {
+        $monthlyCounts = $reportsByMonth->keyBy('month');
+        $periodMonths = $selectedMonth ? [(int) $selectedMonth] : range(1, 12);
+        $reportsByMonthFormatted = collect($periodMonths)->map(function (int $month) use ($monthlyCounts, $months, $selectedYear) {
+            $item = $monthlyCounts->get($month);
+
             return [
-                'month' => $months[$item->month].' '.$item->year,
-                'total' => (int) $item->total,
-                'approved' => (int) $item->approved,
-                'observed' => (int) $item->observed,
-                'pending' => (int) $item->pending,
+                'month' => $months[$month].' '.$selectedYear,
+                'total' => (int) ($item->total ?? 0),
+                'approved' => (int) ($item->approved ?? 0),
+                'observed' => (int) ($item->observed ?? 0),
+                'pending' => (int) ($item->pending ?? 0),
             ];
         });
-
-        // Si no hay datos, mostrar meses con ceros
-        if ($reportsByMonthFormatted->isEmpty()) {
-            $reportsByMonthFormatted = collect([]);
-            $startMonth = $selectedMonth ? (int) $selectedMonth : 1;
-            $startYear = (int) $selectedYear;
-
-            for ($i = 0; $i < 12; $i++) {
-                $month = $startMonth + $i;
-                $year = $startYear;
-                if ($month > 12) {
-                    $month = $month - 12;
-                    $year++;
-                }
-                if ($year > date('Y') + 1) {
-                    break;
-                }
-
-                $reportsByMonthFormatted->push([
-                    'month' => $months[$month].' '.$year,
-                    'total' => 0,
-                    'approved' => 0,
-                    'observed' => 0,
-                    'pending' => 0,
-                ]);
-            }
-        }
 
         // ✅ 3. Reportes por institución (top 10) con filtros
         $topInstitutionsQuery = MonthlyReport::select(
@@ -241,6 +219,7 @@ class AdminStatisticsController extends Controller
             'observed' => $observedReports,
             'rejected' => $rejectedReports,
             'total_institutions' => EducationalInstitution::where('is_active', true)->count(),
+            'institutions_with_reports' => EducationalInstitution::where('is_active', true)->whereIn('id', $institutionIdsWithReports)->count(),
             'total_users' => User::count(),
             'directors_with_signature' => $directorsWithSignature,
             'directors_without_signature' => $directorsWithoutSignature,
@@ -326,8 +305,9 @@ class AdminStatisticsController extends Controller
             return redirect()->route('dashboard')->with('error', 'No tienes permiso para exportar.');
         }
 
-        $selectedMonth = $request->input('month') ? (int) $request->input('month') : null;
-        $selectedYear = (int) $request->input('year', date('Y'));
+        $validated = $request->validate(['month' => 'nullable|integer|min:1|max:12', 'year' => 'nullable|integer|min:2000|max:2100']);
+        $selectedMonth = isset($validated['month']) ? (int) $validated['month'] : null;
+        $selectedYear = (int) ($validated['year'] ?? date('Y'));
 
         $monthSuffix = $selectedMonth ? '_mes_'.str_pad((string) $selectedMonth, 2, '0', STR_PAD_LEFT) : '';
         $filename = 'estadisticas_generales'.$monthSuffix.'_'.$selectedYear.'_'.now()->format('Ymd_His').'.xlsx';

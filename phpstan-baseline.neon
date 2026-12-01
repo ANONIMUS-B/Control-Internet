@@ -253,27 +253,9 @@ parameters:
 			path: app/Http/Controllers/AdminStatisticsController.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\MonthlyReport\:\:\$approved\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Http/Controllers/AdminStatisticsController.php
-
-		-
-			message: '#^Access to an undefined property App\\Models\\MonthlyReport\:\:\$observed\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Http/Controllers/AdminStatisticsController.php
-
-		-
-			message: '#^Access to an undefined property App\\Models\\MonthlyReport\:\:\$pending\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Http/Controllers/AdminStatisticsController.php
-
-		-
 			message: '#^Access to an undefined property App\\Models\\MonthlyReport\:\:\$total\.$#'
 			identifier: property.notFound
-			count: 3
+			count: 2
 			path: app/Http/Controllers/AdminStatisticsController.php
 
 		-

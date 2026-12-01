@@ -152,7 +152,7 @@ export default function Import({ flash, templateUrl }: ImportProps) {
             <div className="p-4 md:p-6" style={{ fontSize: '11px' }}>
                 <div className="mx-auto w-full max-w-4xl space-y-4">
                     {/* ===== HEADER ===== */}
-                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
                             <div className="flex items-center gap-3">
                                 <div className="rounded-xl border border-purple-200 bg-purple-100 p-2 dark:border-purple-500/20 dark:bg-purple-500/20">
@@ -210,7 +210,7 @@ export default function Import({ flash, templateUrl }: ImportProps) {
                     )}
 
                     {/* ===== FORMULARIO ===== */}
-                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                         <form onSubmit={submit} className="space-y-4">
                             {/* ===== INSTRUCCIONES ===== */}
                             <div className="rounded-xl border border-purple-200 bg-purple-50 p-4 dark:border-purple-500/20 dark:bg-purple-500/10">
@@ -388,7 +388,7 @@ export default function Import({ flash, templateUrl }: ImportProps) {
 
                     {/* ===== PASOS ===== */}
                     <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                        <div className="rounded-2xl border border-gray-200 bg-white p-4 text-center shadow-sm dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                        <div className="rounded-2xl border border-gray-200 bg-white p-4 text-center shadow-sm dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                             <div className="text-[11px] font-bold text-purple-600 dark:text-purple-400">
                                 1
                             </div>
@@ -396,7 +396,7 @@ export default function Import({ flash, templateUrl }: ImportProps) {
                                 Descarga la plantilla
                             </p>
                         </div>
-                        <div className="rounded-2xl border border-gray-200 bg-white p-4 text-center shadow-sm dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                        <div className="rounded-2xl border border-gray-200 bg-white p-4 text-center shadow-sm dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                             <div className="text-[11px] font-bold text-purple-600 dark:text-purple-400">
                                 2
                             </div>
@@ -411,7 +411,7 @@ export default function Import({ flash, templateUrl }: ImportProps) {
                                 es obligatorio)
                             </p>
                         </div>
-                        <div className="rounded-2xl border border-gray-200 bg-white p-4 text-center shadow-sm dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                        <div className="rounded-2xl border border-gray-200 bg-white p-4 text-center shadow-sm dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                             <div className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
                                 ✓
                             </div>

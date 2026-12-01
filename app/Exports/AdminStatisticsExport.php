@@ -86,7 +86,9 @@ class StatisticsSummarySheet implements FromArray, ShouldAutoSize, WithStyles, W
 
         // 3. Totales institucionales
         $totalInstitutions = EducationalInstitution::where('is_active', true)->count();
-        $institutionsWithReport = (clone $query)->distinct('institution_id')->count('institution_id');
+        $institutionsWithReport = EducationalInstitution::where('is_active', true)
+            ->whereIn('id', (clone $query)->select('institution_id'))
+            ->count();
         $institutionsWithoutReport = max(0, $totalInstitutions - $institutionsWithReport);
         $complianceRate = $totalInstitutions > 0 ? round(($institutionsWithReport / $totalInstitutions) * 100, 1) : 0;
 
@@ -111,7 +113,7 @@ class StatisticsSummarySheet implements FromArray, ShouldAutoSize, WithStyles, W
             ['INDICADOR', 'CANTIDAD / VALOR', 'DESCRIPCIÓN / PORCENTAJE'],
             ['Total de Instituciones Activas', $totalInstitutions, 'I.E. registradas en el sistema'],
             ['Instituciones que Reportaron', $institutionsWithReport, $complianceRate.'% de cobertura general'],
-            ['Instituciones Sin Reporte (Omisas)', $institutionsWithoutReport, round(100 - $complianceRate, 1).'% pendiente'],
+            ['Instituciones Sin Reporte (Omisas)', $institutionsWithoutReport, ($totalInstitutions > 0 ? round(100 - $complianceRate, 1) : 0).'% pendiente'],
             ['Tasa Global de Cumplimiento', $complianceRate.'%', 'Porcentaje alcanzado'],
             [''],
             ['ESTADO ADMINISTRATIVO DE REPORTES', '', ''],

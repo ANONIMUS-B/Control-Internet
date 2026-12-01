@@ -185,7 +185,7 @@ export default function Assign({
             'bg-red-100 dark:bg-red-500/15 text-red-700 dark:text-red-400 border-red-200 dark:border-red-500/25',
         admin: 'bg-purple-100 dark:bg-purple-500/15 text-purple-700 dark:text-purple-400 border-purple-200 dark:border-purple-500/25',
         specialist:
-            'bg-blue-100 dark:bg-blue-500/15 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-500/25',
+            'bg-violet-100 dark:bg-violet-500/15 text-violet-700 dark:text-violet-400 border-violet-200 dark:border-violet-500/25',
         supervisor:
             'bg-amber-100 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-500/25',
         director:
@@ -197,9 +197,9 @@ export default function Assign({
             <Head title="Asignar Directores" />
 
             <div className="p-4 md:p-6" style={{ fontSize: '11px' }}>
-                <div className="mx-auto w-full max-w-7xl space-y-4">
+                <div className="mx-auto w-full max-w-none space-y-4">
                     {/* ===== HEADER ===== */}
-                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
                             <div>
                                 <h1 className="text-[11px] font-bold text-gray-900 dark:text-white">
@@ -220,10 +220,11 @@ export default function Assign({
                                 label: 'Total Usuarios',
                                 value: stats.total,
                                 icon: User,
-                                bgColor: 'bg-blue-100 dark:bg-blue-500/20',
-                                iconColor: 'text-blue-600 dark:text-blue-400',
+                                bgColor: 'bg-violet-100 dark:bg-violet-500/20',
+                                iconColor:
+                                    'text-violet-600 dark:text-violet-400',
                                 borderColor:
-                                    'border-blue-200 dark:border-blue-500/20',
+                                    'border-violet-200 dark:border-violet-500/20',
                             },
                             {
                                 label: 'Con Firma Digital',
@@ -248,7 +249,7 @@ export default function Assign({
                         ].map((stat, index) => (
                             <div
                                 key={index}
-                                className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl"
+                                className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl"
                             >
                                 <div className="flex items-center justify-between">
                                     <div>
@@ -272,7 +273,7 @@ export default function Assign({
                     </div>
 
                     {/* ===== FILTROS ===== */}
-                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
                             <div className="flex w-full flex-wrap items-center gap-2 md:w-auto">
                                 <div className="relative min-w-[200px] flex-1">
@@ -280,7 +281,7 @@ export default function Assign({
                                     <input
                                         type="text"
                                         placeholder="Buscar por nombre, email o DNI..."
-                                        className="w-full rounded-xl border-2 border-gray-200 bg-white py-2 pr-3 pl-9 text-[11px] text-gray-900 transition-all outline-none placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white dark:placeholder:text-neutral-500"
+                                        className="w-full rounded-xl border-2 border-gray-200 bg-white py-2 pr-3 pl-9 text-[11px] text-gray-900 transition-all outline-none placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white dark:placeholder:text-neutral-500"
                                         value={search}
                                         onChange={(e) =>
                                             setSearch(e.target.value)
@@ -293,7 +294,7 @@ export default function Assign({
                                     onChange={(e) =>
                                         setSelectedRole(e.target.value)
                                     }
-                                    className="rounded-xl border-2 border-gray-200 bg-white px-3 py-2 text-[11px] text-gray-900 transition-all outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white"
+                                    className="rounded-xl border-2 border-gray-200 bg-white px-3 py-2 text-[11px] text-gray-900 transition-all outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white"
                                 >
                                     <option value="">Todos los roles</option>
                                     {Object.entries(roles).map(
@@ -310,7 +311,7 @@ export default function Assign({
                                     onChange={(e) =>
                                         setSelectedInstitution(e.target.value)
                                     }
-                                    className="rounded-xl border-2 border-gray-200 bg-white px-3 py-2 text-[11px] text-gray-900 transition-all outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white"
+                                    className="rounded-xl border-2 border-gray-200 bg-white px-3 py-2 text-[11px] text-gray-900 transition-all outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white"
                                 >
                                     <option value="">Todas las IE</option>
                                     {institutions.map((inst) => (
@@ -328,7 +329,7 @@ export default function Assign({
                                     onChange={(e) =>
                                         setHasSignature(e.target.value)
                                     }
-                                    className="rounded-xl border-2 border-gray-200 bg-white px-3 py-2 text-[11px] text-gray-900 transition-all outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white"
+                                    className="rounded-xl border-2 border-gray-200 bg-white px-3 py-2 text-[11px] text-gray-900 transition-all outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white"
                                 >
                                     <option value="">Todos</option>
                                     <option value="true">
@@ -344,7 +345,7 @@ export default function Assign({
                                     onChange={(e) =>
                                         setPerPage(Number(e.target.value))
                                     }
-                                    className="rounded-xl border-2 border-gray-200 bg-white px-3 py-2 text-[11px] text-gray-900 transition-all outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white"
+                                    className="rounded-xl border-2 border-gray-200 bg-white px-3 py-2 text-[11px] text-gray-900 transition-all outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white"
                                 >
                                     <option value={10}>10</option>
                                     <option value={15}>15</option>
@@ -356,7 +357,7 @@ export default function Assign({
                             <div className="flex w-full items-center gap-2 md:w-auto">
                                 <button
                                     onClick={applyFilters}
-                                    className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 px-4 py-2.5 text-[11px] font-medium text-white shadow-lg shadow-blue-500/20 transition-all hover:scale-105 hover:from-blue-600 hover:to-indigo-700 hover:shadow-blue-500/40 active:scale-95"
+                                    className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-600 px-4 py-2.5 text-[11px] font-medium text-white shadow-lg shadow-violet-500/20 transition-all hover:scale-105 hover:from-violet-600 hover:to-indigo-700 hover:shadow-violet-500/40 active:scale-95"
                                 >
                                     <Search className="h-4 w-4" />
                                     Filtrar
@@ -378,7 +379,7 @@ export default function Assign({
                     </div>
 
                     {/* ===== TABLA DE USUARIOS ===== */}
-                    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                         <div className="overflow-x-auto">
                             <table className="w-full text-[11px]">
                                 <thead className="bg-gray-50 dark:bg-white/5">
@@ -437,7 +438,7 @@ export default function Assign({
                                                                         key={
                                                                             inst.id
                                                                         }
-                                                                        className="inline-flex max-w-[200px] items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 text-[10px] text-blue-700 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-400"
+                                                                        className="inline-flex max-w-[200px] items-center gap-1 rounded-full border border-violet-200 bg-violet-50 px-2 py-0.5 text-[10px] text-violet-700 dark:border-violet-500/20 dark:bg-violet-500/10 dark:text-violet-400"
                                                                         title={
                                                                             inst.name ||
                                                                             ''
@@ -448,7 +449,7 @@ export default function Assign({
                                                                             {inst.name ||
                                                                                 'Sin nombre'}
                                                                         </span>
-                                                                        <span className="flex-shrink-0 text-[9px] text-blue-400 dark:text-blue-500">
+                                                                        <span className="flex-shrink-0 text-[9px] text-violet-400 dark:text-violet-500">
                                                                             (
                                                                             {inst.modular_code ||
                                                                                 'N/A'}
@@ -495,7 +496,7 @@ export default function Assign({
                                                                     '',
                                                                 );
                                                             }}
-                                                            className="rounded-lg border border-blue-200 bg-blue-100 px-2 py-0.5 text-[10px] font-medium text-blue-700 transition-colors hover:bg-blue-200 dark:border-blue-500/20 dark:bg-blue-500/20 dark:text-blue-400 dark:hover:bg-blue-500/30"
+                                                            className="rounded-lg border border-violet-200 bg-violet-100 px-2 py-0.5 text-[10px] font-medium text-violet-700 transition-colors hover:bg-violet-200 dark:border-violet-500/20 dark:bg-violet-500/20 dark:text-violet-400 dark:hover:bg-violet-500/30"
                                                         >
                                                             Asignar
                                                         </button>
@@ -550,7 +551,7 @@ export default function Assign({
             {/* ===== MODAL DE ASIGNACIÓN ===== */}
             {selectedUser && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-                    <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl dark:border-white/10 dark:bg-slate-800">
+                    <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl dark:border-white/10 dark:bg-[#211d2c]">
                         <div className="flex items-center justify-between border-b border-gray-200 p-4 md:p-6 dark:border-white/10">
                             <div>
                                 <h2 className="text-[11px] font-bold text-gray-900 dark:text-white">
@@ -571,8 +572,8 @@ export default function Assign({
                         <div className="p-4 md:p-6">
                             {/* ===== IEs actualmente asignadas ===== */}
                             {selectedUser && (
-                                <div className="mb-4 rounded-xl border border-blue-200 bg-blue-50 p-3 dark:border-blue-500/20 dark:bg-blue-500/10">
-                                    <p className="mb-2 text-[10px] font-medium text-blue-700 dark:text-blue-300">
+                                <div className="mb-4 rounded-xl border border-violet-200 bg-violet-50 p-3 dark:border-violet-500/20 dark:bg-violet-500/10">
+                                    <p className="mb-2 text-[10px] font-medium text-violet-700 dark:text-violet-300">
                                         IEs actualmente asignadas:
                                     </p>
                                     <div className="flex flex-wrap gap-1">
@@ -582,7 +583,7 @@ export default function Assign({
                                                 (inst) => (
                                                     <span
                                                         key={inst.id}
-                                                        className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-100 px-2 py-0.5 text-[10px] text-blue-700 dark:border-blue-500/20 dark:bg-blue-500/20 dark:text-blue-400"
+                                                        className="inline-flex items-center gap-1 rounded-full border border-violet-200 bg-violet-100 px-2 py-0.5 text-[10px] text-violet-700 dark:border-violet-500/20 dark:bg-violet-500/20 dark:text-violet-400"
                                                         title={inst.name || ''}
                                                     >
                                                         <Building2 className="h-3 w-3" />
@@ -590,7 +591,7 @@ export default function Assign({
                                                             {inst.name ||
                                                                 'Sin nombre'}
                                                         </span>
-                                                        <span className="text-[9px] text-blue-400 dark:text-blue-500">
+                                                        <span className="text-[9px] text-violet-400 dark:text-violet-500">
                                                             (
                                                             {inst.modular_code ||
                                                                 'N/A'}
@@ -608,7 +609,7 @@ export default function Assign({
                                     {selectedUser.institutions &&
                                         selectedUser.institutions.length >
                                             0 && (
-                                            <div className="mt-2 text-[10px] text-blue-600 dark:text-blue-400">
+                                            <div className="mt-2 text-[10px] text-violet-600 dark:text-violet-400">
                                                 Total:{' '}
                                                 {
                                                     selectedUser.institutions
@@ -625,7 +626,7 @@ export default function Assign({
                                 <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400 dark:text-neutral-500" />
                                 <input
                                     placeholder="Buscar IE por nombre o código..."
-                                    className="w-full rounded-xl border-2 border-gray-200 bg-white py-2 pr-3 pl-9 text-[11px] text-gray-900 transition-all outline-none placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white dark:placeholder:text-neutral-500"
+                                    className="w-full rounded-xl border-2 border-gray-200 bg-white py-2 pr-3 pl-9 text-[11px] text-gray-900 transition-all outline-none placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white dark:placeholder:text-neutral-500"
                                     value={searchInstitution}
                                     onChange={(e) =>
                                         setSearchInstitution(e.target.value)
@@ -648,7 +649,7 @@ export default function Assign({
                                         return (
                                             <label
                                                 key={ie.id}
-                                                className={`flex cursor-pointer items-center gap-3 p-3 transition-colors hover:bg-blue-50 dark:hover:bg-blue-500/10 ${isAssigned ? 'bg-blue-50/50 dark:bg-blue-500/5' : ''}`}
+                                                className={`flex cursor-pointer items-center gap-3 p-3 transition-colors hover:bg-violet-50 dark:hover:bg-violet-500/10 ${isAssigned ? 'bg-violet-50/50 dark:bg-violet-500/5' : ''}`}
                                             >
                                                 <input
                                                     type="checkbox"
@@ -661,14 +662,14 @@ export default function Assign({
                                                             ie.id,
                                                         )
                                                     }
-                                                    className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 dark:border-white/20"
+                                                    className="h-4 w-4 rounded border-gray-300 text-violet-600 focus:ring-violet-500 dark:border-white/20"
                                                 />
                                                 <div className="min-w-0 flex-1">
                                                     <p className="truncate text-[11px] font-medium text-gray-900 dark:text-white">
                                                         {ie.name ||
                                                             'Sin nombre'}
                                                         {isAssigned && (
-                                                            <span className="ml-2 text-[10px] font-normal text-blue-600 dark:text-blue-400">
+                                                            <span className="ml-2 text-[10px] font-normal text-violet-600 dark:text-violet-400">
                                                                 (Asignada)
                                                             </span>
                                                         )}
@@ -680,7 +681,7 @@ export default function Assign({
                                                     </p>
                                                 </div>
                                                 {isAssigned && (
-                                                    <CheckCircle className="h-4 w-4 flex-shrink-0 text-blue-600 dark:text-blue-400" />
+                                                    <CheckCircle className="h-4 w-4 flex-shrink-0 text-violet-600 dark:text-violet-400" />
                                                 )}
                                             </label>
                                         );
@@ -713,7 +714,7 @@ export default function Assign({
                         <div className="flex justify-end border-t border-gray-200 p-4 md:p-6 dark:border-white/10">
                             <button
                                 onClick={() => setSelectedUser(null)}
-                                className="rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 px-4 py-2.5 text-[11px] font-medium text-white shadow-lg shadow-blue-500/20 transition-all hover:scale-105 hover:from-blue-600 hover:to-indigo-700 hover:shadow-blue-500/40 active:scale-95"
+                                className="rounded-xl bg-gradient-to-r from-violet-500 to-indigo-600 px-4 py-2.5 text-[11px] font-medium text-white shadow-lg shadow-violet-500/20 transition-all hover:scale-105 hover:from-violet-600 hover:to-indigo-700 hover:shadow-violet-500/40 active:scale-95"
                             >
                                 Cerrar
                             </button>

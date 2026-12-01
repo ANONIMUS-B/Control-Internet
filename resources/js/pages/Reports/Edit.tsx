@@ -407,7 +407,7 @@ export default function Edit({ report, flash, months = {} }: EditReportProps) {
 
     const statusColors: Record<string, string> = {
         pending:
-            'bg-blue-100 dark:bg-blue-500/15 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-500/25',
+            'bg-violet-100 dark:bg-violet-500/15 text-violet-700 dark:text-violet-400 border-violet-200 dark:border-violet-500/25',
         observed:
             'bg-amber-100 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-500/25',
         approved:
@@ -429,7 +429,7 @@ export default function Edit({ report, flash, months = {} }: EditReportProps) {
                 <Head title="Corregir Reporte" />
                 <div className="p-4 md:p-6" style={{ fontSize: '11px' }}>
                     <div className="mx-auto w-full max-w-4xl">
-                        <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-sm dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                        <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-sm dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                             <AlertCircle className="mx-auto mb-4 h-16 w-16 text-amber-500" />
                             <h2 className="text-[11px] font-bold text-gray-900 dark:text-white">
                                 No se puede editar
@@ -441,7 +441,7 @@ export default function Edit({ report, flash, months = {} }: EditReportProps) {
                             </p>
                             <Link
                                 href="/reportes"
-                                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 px-4 py-2.5 text-[11px] font-medium text-white shadow-lg shadow-blue-500/20 transition-all hover:scale-105 hover:from-blue-600 hover:to-indigo-700 hover:shadow-blue-500/40 active:scale-95"
+                                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-600 px-4 py-2.5 text-[11px] font-medium text-white shadow-lg shadow-violet-500/20 transition-all hover:scale-105 hover:from-violet-600 hover:to-indigo-700 hover:shadow-violet-500/40 active:scale-95"
                             >
                                 <ArrowLeft className="h-4 w-4" /> Volver
                             </Link>
@@ -459,11 +459,11 @@ export default function Edit({ report, flash, months = {} }: EditReportProps) {
             <div className="p-4 md:p-6" style={{ fontSize: '11px' }}>
                 <div className="mx-auto w-full max-w-4xl space-y-4">
                     {/* ===== HEADER ===== */}
-                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
                             <div className="flex items-center gap-3">
-                                <div className="rounded-xl border border-blue-200 bg-blue-100 p-2 dark:border-blue-500/20 dark:bg-blue-500/20">
-                                    <Pencil className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+                                <div className="rounded-xl border border-violet-200 bg-violet-100 p-2 dark:border-violet-500/20 dark:bg-violet-500/20">
+                                    <Pencil className="h-5 w-5 text-violet-600 dark:text-violet-400" />
                                 </div>
                                 <div>
                                     <h2 className="text-[11px] font-bold text-gray-900 dark:text-white">
@@ -582,7 +582,7 @@ export default function Edit({ report, flash, months = {} }: EditReportProps) {
                     )}
 
                     {/* ===== FORMULARIO ===== */}
-                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                         <form onSubmit={submit} className="space-y-4">
                             {/* ===== INSTITUCIÓN (solo lectura) ===== */}
                             <div>
@@ -590,12 +590,12 @@ export default function Edit({ report, flash, months = {} }: EditReportProps) {
                                     htmlFor="institution"
                                     className="mb-1.5 block flex items-center gap-1.5 text-[11px] font-semibold text-gray-700 dark:text-neutral-300"
                                 >
-                                    <School className="h-3.5 w-3.5 text-blue-500" />{' '}
+                                    <School className="h-3.5 w-3.5 text-violet-500" />{' '}
                                     IE
                                 </label>
                                 <div
                                     id="institution"
-                                    className="w-full rounded-xl border-2 border-gray-200 bg-gray-50 px-3 py-2 text-[11px] text-gray-900 dark:border-white/10 dark:bg-slate-800 dark:text-white"
+                                    className="w-full rounded-xl border-2 border-gray-200 bg-gray-50 px-3 py-2 text-[11px] text-gray-900 dark:border-white/10 dark:bg-[#211d2c] dark:text-white"
                                 >
                                     {report.institution?.name || 'Sin IE'}
                                     {report.institution?.modular_code &&
@@ -609,12 +609,12 @@ export default function Edit({ report, flash, months = {} }: EditReportProps) {
                                     htmlFor="month"
                                     className="mb-1.5 block flex items-center gap-1.5 text-[11px] font-semibold text-gray-700 dark:text-neutral-300"
                                 >
-                                    <Calendar className="h-3.5 w-3.5 text-blue-500" />{' '}
+                                    <Calendar className="h-3.5 w-3.5 text-violet-500" />{' '}
                                     Mes
                                 </label>
                                 <div
                                     id="month"
-                                    className="w-full rounded-xl border-2 border-gray-200 bg-gray-50 px-3 py-2 text-[11px] font-medium text-gray-900 dark:border-white/10 dark:bg-slate-800 dark:text-white"
+                                    className="w-full rounded-xl border-2 border-gray-200 bg-gray-50 px-3 py-2 text-[11px] font-medium text-gray-900 dark:border-white/10 dark:bg-[#211d2c] dark:text-white"
                                 >
                                     {report.month
                                         ? monthsList[report.month]
@@ -626,7 +626,7 @@ export default function Edit({ report, flash, months = {} }: EditReportProps) {
                             {/* ===== ESTADO DEL SERVICIO - 2 OPCIONES ===== */}
                             <div>
                                 <label className="mb-2 block flex items-center gap-1.5 text-[11px] font-semibold text-gray-700 dark:text-neutral-300">
-                                    <Shield className="h-3.5 w-3.5 text-blue-500" />
+                                    <Shield className="h-3.5 w-3.5 text-violet-500" />
                                     Estado del Servicio{' '}
                                     <span className="text-rose-500">*</span>
                                 </label>
@@ -690,7 +690,7 @@ export default function Edit({ report, flash, months = {} }: EditReportProps) {
                                     htmlFor="office_number"
                                     className="mb-1.5 block flex items-center gap-1.5 text-[11px] font-semibold text-gray-700 dark:text-neutral-300"
                                 >
-                                    <FileText className="h-3.5 w-3.5 text-blue-500" />{' '}
+                                    <FileText className="h-3.5 w-3.5 text-violet-500" />{' '}
                                     N° Oficio{' '}
                                     <span className="font-normal text-gray-400">
                                         (Solo números)
@@ -708,7 +708,7 @@ export default function Edit({ report, flash, months = {} }: EditReportProps) {
                                             e.target.value.replace(/\D/g, '');
                                         setData('office_number', numericValue);
                                     }}
-                                    className="w-full rounded-xl border-2 border-gray-200 bg-white px-3 py-2 text-[11px] text-gray-900 transition-all outline-none placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white dark:placeholder:text-neutral-500"
+                                    className="w-full rounded-xl border-2 border-gray-200 bg-white px-3 py-2 text-[11px] text-gray-900 transition-all outline-none placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white dark:placeholder:text-neutral-500"
                                     placeholder="Ej. 039"
                                     maxLength={10}
                                     autoComplete="off"
@@ -746,7 +746,7 @@ export default function Edit({ report, flash, months = {} }: EditReportProps) {
                             <div>
                                 <div className="flex items-center justify-between mb-1.5">
                                     <label htmlFor="evidences" className="flex items-center gap-1.5 text-[11px] font-semibold text-gray-700 dark:text-neutral-300">
-                                        <ImageIcon className="w-3.5 h-3.5 text-blue-500" /> 
+                                        <ImageIcon className="w-3.5 h-3.5 text-violet-500" /> 
                                         Agregar fotos
                                         <span className="text-gray-400 dark:text-neutral-500 font-normal">(10 max)</span>
                                     </label>
@@ -758,9 +758,9 @@ export default function Edit({ report, flash, months = {} }: EditReportProps) {
 
                                 <div
                                     className={`relative rounded-xl border-2 border-dashed transition-all min-h-[100px] ${
-                                        dragActive ? 'border-blue-500 bg-blue-50/30 dark:bg-blue-500/10' : 
+                                        dragActive ? 'border-violet-500 bg-violet-50/30 dark:bg-violet-500/10' : 
                                         previews.length > 0 ? 'border-emerald-300 dark:border-emerald-700 bg-emerald-50/20 dark:bg-emerald-500/5' : 
-                                        'border-gray-300 dark:border-white/10 hover:border-blue-400 dark:hover:border-blue-500/40 hover:bg-blue-50/10 dark:hover:bg-blue-500/5'
+                                        'border-gray-300 dark:border-white/10 hover:border-violet-400 dark:hover:border-violet-500/40 hover:bg-violet-50/10 dark:hover:bg-violet-500/5'
                                     }`}
                                     onDragEnter={handleDrag}
                                     onDragLeave={handleDrag}
@@ -793,7 +793,7 @@ export default function Edit({ report, flash, months = {} }: EditReportProps) {
                                                 </>
                                             ) : (
                                                 <>
-                                                    <Upload className="w-6 h-6 text-blue-500" />
+                                                    <Upload className="w-6 h-6 text-violet-500" />
                                                     <p className="text-[11px] text-gray-500 dark:text-neutral-400">
                                                         Arrastra o haz clic para subir
                                                     </p>
@@ -830,16 +830,16 @@ export default function Edit({ report, flash, months = {} }: EditReportProps) {
                             </div>
 
                             isUploading && (
-                                <div className="p-3 bg-blue-50 dark:bg-blue-950/30 rounded-xl border border-blue-200 dark:border-blue-800">
+                                <div className="p-3 bg-violet-50 dark:bg-violet-950/30 rounded-xl border border-violet-200 dark:border-violet-800">
                                     <div className="flex items-center justify-between text-[11px]">
-                                        <span className="text-blue-600 dark:text-blue-400 flex items-center gap-1">
+                                        <span className="text-violet-600 dark:text-violet-400 flex items-center gap-1">
                                             <Loader2 className="w-3.5 h-3.5 animate-spin" /> Subiendo...
                                         </span>
-                                        <span className="font-bold text-blue-600 dark:text-blue-400">{uploadProgress}%</span>
+                                        <span className="font-bold text-violet-600 dark:text-violet-400">{uploadProgress}%</span>
                                     </div>
                                     <div className="w-full h-1.5 bg-gray-200 dark:bg-white/5 rounded-full mt-1 overflow-hidden">
                                         <div 
-                                            className="bg-gradient-to-r from-blue-500 to-indigo-600 h-full rounded-full transition-all" 
+                                            className="bg-gradient-to-r from-violet-500 to-indigo-600 h-full rounded-full transition-all" 
                                             style={{ width: `${uploadProgress}%` }}
                                             role="progressbar"
                                             aria-valuenow={uploadProgress}
@@ -877,7 +877,7 @@ export default function Edit({ report, flash, months = {} }: EditReportProps) {
                                 <button
                                     type="submit"
                                     disabled={processing || isUploading}
-                                    className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 px-4 py-2.5 text-[11px] font-medium text-white shadow-lg shadow-blue-500/20 transition-all hover:scale-105 hover:from-blue-600 hover:to-indigo-700 hover:shadow-blue-500/40 active:scale-95 disabled:opacity-50 disabled:hover:scale-100"
+                                    className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-600 px-4 py-2.5 text-[11px] font-medium text-white shadow-lg shadow-violet-500/20 transition-all hover:scale-105 hover:from-violet-600 hover:to-indigo-700 hover:shadow-violet-500/40 active:scale-95 disabled:opacity-50 disabled:hover:scale-100"
                                 >
                                     {processing || isUploading ? (
                                         <>
@@ -897,7 +897,7 @@ export default function Edit({ report, flash, months = {} }: EditReportProps) {
 
                     {/* ===== HISTORIAL ===== */}
                     {report.history && report.history.length > 0 && (
-                        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                             <div className="mb-3 flex items-center gap-2">
                                 <History className="h-4 w-4 text-gray-500 dark:text-neutral-400" />
                                 <h3 className="text-[11px] font-semibold text-gray-700 dark:text-neutral-300">
@@ -910,7 +910,7 @@ export default function Edit({ report, flash, months = {} }: EditReportProps) {
 
                     {/* ===== NOTIFICACIÓN DE ÉXITO ===== */}
                     {showSuccess && (
-                        <div className="fixed right-4 bottom-4 flex animate-in items-center gap-3 rounded-2xl border border-gray-200 bg-white p-4 text-[11px] shadow-2xl slide-in-from-right dark:border-white/10 dark:bg-slate-800">
+                        <div className="fixed right-4 bottom-4 flex animate-in items-center gap-3 rounded-2xl border border-gray-200 bg-white p-4 text-[11px] shadow-2xl slide-in-from-right dark:border-white/10 dark:bg-[#211d2c]">
                             <div className="rounded-xl border border-emerald-200 bg-emerald-100 p-2 dark:border-emerald-500/20 dark:bg-emerald-500/20">
                                 <CheckCircle className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
                             </div>

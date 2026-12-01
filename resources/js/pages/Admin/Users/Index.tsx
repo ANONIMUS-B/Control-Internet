@@ -293,7 +293,7 @@ export default function UserManagement({
             'bg-red-100 dark:bg-red-500/15 text-red-700 dark:text-red-400 border-red-200 dark:border-red-500/25',
         admin: 'bg-purple-100 dark:bg-purple-500/15 text-purple-700 dark:text-purple-400 border-purple-200 dark:border-purple-500/25',
         specialist:
-            'bg-blue-100 dark:bg-blue-500/15 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-500/25',
+            'bg-violet-100 dark:bg-violet-500/15 text-violet-700 dark:text-violet-400 border-violet-200 dark:border-violet-500/25',
         supervisor:
             'bg-amber-100 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-500/25',
         director:
@@ -315,9 +315,9 @@ export default function UserManagement({
             <Head title="Gestión de Usuarios" />
 
             <div className="p-4 md:p-6" style={{ fontSize: '11px' }}>
-                <div className="mx-auto w-full max-w-7xl space-y-4">
+                <div className="mx-auto w-full max-w-none space-y-4">
                     {/* ===== HEADER ===== */}
-                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
                             <div>
                                 <h1 className="text-[11px] font-bold text-gray-900 dark:text-white">
@@ -337,7 +337,7 @@ export default function UserManagement({
                                 </Link>
                                 <button
                                     onClick={() => setShowCreateModal(true)}
-                                    className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 px-4 py-2.5 text-[11px] font-medium text-white shadow-lg shadow-blue-500/20 transition-all hover:scale-105 hover:from-blue-600 hover:to-indigo-700 hover:shadow-blue-500/40 active:scale-95"
+                                    className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-600 px-4 py-2.5 text-[11px] font-medium text-white shadow-lg shadow-violet-500/20 transition-all hover:scale-105 hover:from-violet-600 hover:to-indigo-700 hover:shadow-violet-500/40 active:scale-95"
                                 >
                                     <Plus className="h-4 w-4" />
                                     Nuevo Usuario
@@ -386,7 +386,7 @@ export default function UserManagement({
                                         </span>
 
                                         {importSummary.already_existing > 0 && (
-                                            <span className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-100 px-3 py-1 text-[11px] font-semibold text-blue-700 dark:border-blue-500/25 dark:bg-blue-500/15 dark:text-blue-400">
+                                            <span className="inline-flex items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-100 px-3 py-1 text-[11px] font-semibold text-violet-700 dark:border-violet-500/25 dark:bg-violet-500/15 dark:text-violet-400">
                                                 <Users className="h-3.5 w-3.5" />
                                                 {importSummary.already_existing}{' '}
                                                 {importSummary.already_existing ===
@@ -510,10 +510,11 @@ export default function UserManagement({
                                 label: 'Total Usuarios',
                                 value: stats.total,
                                 icon: User,
-                                bgColor: 'bg-blue-100 dark:bg-blue-500/20',
-                                iconColor: 'text-blue-600 dark:text-blue-400',
+                                bgColor: 'bg-violet-100 dark:bg-violet-500/20',
+                                iconColor:
+                                    'text-violet-600 dark:text-violet-400',
                                 borderColor:
-                                    'border-blue-200 dark:border-blue-500/20',
+                                    'border-violet-200 dark:border-violet-500/20',
                             },
                             {
                                 label: 'Activos',
@@ -548,7 +549,7 @@ export default function UserManagement({
                         ].map((stat, index) => (
                             <div
                                 key={index}
-                                className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl"
+                                className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl"
                             >
                                 <div className="flex items-center justify-between">
                                     <div>
@@ -572,7 +573,7 @@ export default function UserManagement({
                     </div>
 
                     {/* ===== FILTROS ===== */}
-                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
                             <div className="flex w-full flex-wrap items-center gap-2 md:w-auto">
                                 <div className="relative min-w-[200px] flex-1">
@@ -580,7 +581,7 @@ export default function UserManagement({
                                     <input
                                         type="text"
                                         placeholder="Buscar por nombre, email o DNI..."
-                                        className="w-full rounded-xl border-2 border-gray-200 bg-white py-2 pr-3 pl-9 text-[11px] text-gray-900 transition-all outline-none placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white dark:placeholder:text-neutral-500"
+                                        className="w-full rounded-xl border-2 border-gray-200 bg-white py-2 pr-3 pl-9 text-[11px] text-gray-900 transition-all outline-none placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white dark:placeholder:text-neutral-500"
                                         value={search}
                                         onChange={(e) =>
                                             setSearch(e.target.value)
@@ -593,7 +594,7 @@ export default function UserManagement({
                                     onChange={(e) =>
                                         setSelectedRole(e.target.value)
                                     }
-                                    className="rounded-xl border-2 border-gray-200 bg-white px-3 py-2 text-[11px] text-gray-900 transition-all outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white"
+                                    className="rounded-xl border-2 border-gray-200 bg-white px-3 py-2 text-[11px] text-gray-900 transition-all outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white"
                                 >
                                     <option value="">Todos los roles</option>
                                     {Object.entries(roles).map(
@@ -610,7 +611,7 @@ export default function UserManagement({
                                     onChange={(e) =>
                                         setSelectedInstitution(e.target.value)
                                     }
-                                    className="rounded-xl border-2 border-gray-200 bg-white px-3 py-2 text-[11px] text-gray-900 transition-all outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white"
+                                    className="rounded-xl border-2 border-gray-200 bg-white px-3 py-2 text-[11px] text-gray-900 transition-all outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white"
                                 >
                                     <option value="">Todas las IE</option>
                                     {institutions.map((inst) => (
@@ -628,7 +629,7 @@ export default function UserManagement({
                                     onChange={(e) =>
                                         setHasSignature(e.target.value)
                                     }
-                                    className="rounded-xl border-2 border-gray-200 bg-white px-3 py-2 text-[11px] text-gray-900 transition-all outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white"
+                                    className="rounded-xl border-2 border-gray-200 bg-white px-3 py-2 text-[11px] text-gray-900 transition-all outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white"
                                 >
                                     <option value="">Todas las firmas</option>
                                     <option value="true">Con Firma</option>
@@ -640,7 +641,7 @@ export default function UserManagement({
                                     onChange={(e) =>
                                         setSelectedStatus(e.target.value)
                                     }
-                                    className="rounded-xl border-2 border-gray-200 bg-white px-3 py-2 text-[11px] text-gray-900 transition-all outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white"
+                                    className="rounded-xl border-2 border-gray-200 bg-white px-3 py-2 text-[11px] text-gray-900 transition-all outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white"
                                 >
                                     <option value="">Todos los estados</option>
                                     <option value="true">Activos</option>
@@ -652,7 +653,7 @@ export default function UserManagement({
                                     onChange={(e) =>
                                         setPerPage(Number(e.target.value))
                                     }
-                                    className="rounded-xl border-2 border-gray-200 bg-white px-3 py-2 text-[11px] text-gray-900 transition-all outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white"
+                                    className="rounded-xl border-2 border-gray-200 bg-white px-3 py-2 text-[11px] text-gray-900 transition-all outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white"
                                 >
                                     <option value={10}>10</option>
                                     <option value={15}>15</option>
@@ -664,7 +665,7 @@ export default function UserManagement({
                             <div className="flex w-full items-center gap-2 md:w-auto">
                                 <button
                                     onClick={applyFilters}
-                                    className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 px-4 py-2.5 text-[11px] font-medium text-white shadow-lg shadow-blue-500/20 transition-all hover:scale-105 hover:from-blue-600 hover:to-indigo-700 hover:shadow-blue-500/40 active:scale-95"
+                                    className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-600 px-4 py-2.5 text-[11px] font-medium text-white shadow-lg shadow-violet-500/20 transition-all hover:scale-105 hover:from-violet-600 hover:to-indigo-700 hover:shadow-violet-500/40 active:scale-95"
                                 >
                                     <Search className="h-4 w-4" />
                                     Filtrar
@@ -687,7 +688,7 @@ export default function UserManagement({
                     </div>
 
                     {/* ===== TABLA DE USUARIOS ===== */}
-                    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                         <div className="overflow-x-auto">
                             <table className="w-full text-[11px]">
                                 <thead className="bg-gray-50 dark:bg-white/5">
@@ -776,7 +777,7 @@ export default function UserManagement({
                                                                             key={
                                                                                 inst.id
                                                                             }
-                                                                            className="inline-flex max-w-[200px] items-center gap-1 rounded-full border border-blue-200 bg-blue-100 px-2.5 py-0.5 text-[11px] text-blue-700 dark:border-blue-500/20 dark:bg-blue-500/20 dark:text-blue-400"
+                                                                            className="inline-flex max-w-[200px] items-center gap-1 rounded-full border border-violet-200 bg-violet-100 px-2.5 py-0.5 text-[11px] text-violet-700 dark:border-violet-500/20 dark:bg-violet-500/20 dark:text-violet-400"
                                                                             title={
                                                                                 inst.name
                                                                                     ? `${inst.name}${inst.modular_code ? ` (${inst.modular_code})` : ''}`
@@ -784,7 +785,7 @@ export default function UserManagement({
                                                                                       ''
                                                                             }
                                                                         >
-                                                                            <Building2 className="h-3 w-3 flex-shrink-0 text-blue-600 dark:text-blue-400" />
+                                                                            <Building2 className="h-3 w-3 flex-shrink-0 text-violet-600 dark:text-violet-400" />
                                                                             <span className="truncate">
                                                                                 {
                                                                                     displayName
@@ -842,7 +843,7 @@ export default function UserManagement({
                                                                     user,
                                                                 )
                                                             }
-                                                            className="flex-shrink-0 rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 px-2 py-0.5 text-[11px] font-medium text-white shadow-sm transition-all hover:scale-105"
+                                                            className="flex-shrink-0 rounded-full bg-gradient-to-r from-violet-500 to-indigo-600 px-2 py-0.5 text-[11px] font-medium text-white shadow-sm transition-all hover:scale-105"
                                                         >
                                                             Asignar
                                                         </button>
@@ -904,7 +905,7 @@ export default function UserManagement({
                                                                     user,
                                                                 )
                                                             }
-                                                            className="rounded-xl border border-blue-200 bg-blue-100 p-2 text-blue-700 transition-all hover:scale-110 hover:bg-blue-200 active:scale-95 dark:border-blue-500/20 dark:bg-blue-500/15 dark:text-blue-400 dark:hover:bg-blue-500/25"
+                                                            className="rounded-xl border border-violet-200 bg-violet-100 p-2 text-violet-700 transition-all hover:scale-110 hover:bg-violet-200 active:scale-95 dark:border-violet-500/20 dark:bg-violet-500/15 dark:text-violet-400 dark:hover:bg-violet-500/25"
                                                             title="Editar"
                                                         >
                                                             <Edit2 className="h-4 w-4" />
@@ -1203,14 +1204,14 @@ function UserModal({
     };
 
     const inputClass =
-        'w-full rounded-xl border-2 border-gray-200 dark:border-white/10 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all px-3 py-2 text-[11px] bg-white dark:bg-slate-900 text-gray-900 dark:text-white outline-none placeholder:text-gray-400 dark:placeholder:text-neutral-500';
+        'w-full rounded-xl border-2 border-gray-200 dark:border-white/10 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-all px-3 py-2 text-[11px] bg-white dark:bg-slate-900 text-gray-900 dark:text-white outline-none placeholder:text-gray-400 dark:placeholder:text-neutral-500';
     const labelClass =
         'text-[11px] font-semibold text-gray-700 dark:text-neutral-300';
     const errorClass = 'text-rose-500 text-[11px] mt-1';
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-            <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl dark:border-white/10 dark:bg-slate-800">
+            <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl dark:border-white/10 dark:bg-[#211d2c]">
                 <div className="mb-6 flex items-center justify-between">
                     <h2 className="text-[11px] font-bold text-gray-900 dark:text-white">
                         {type === 'create'
@@ -1428,7 +1429,7 @@ function UserModal({
                                     return (
                                         <label
                                             key={inst.id}
-                                            className="flex cursor-pointer items-center gap-2 rounded-lg p-2 transition-colors hover:bg-blue-50 dark:hover:bg-blue-500/10"
+                                            className="flex cursor-pointer items-center gap-2 rounded-lg p-2 transition-colors hover:bg-violet-50 dark:hover:bg-violet-500/10"
                                         >
                                             <input
                                                 type="checkbox"
@@ -1451,7 +1452,7 @@ function UserModal({
                                                         ids,
                                                     );
                                                 }}
-                                                className="rounded border-gray-300 text-blue-600 focus:ring-blue-500 dark:border-white/20"
+                                                className="rounded border-gray-300 text-violet-600 focus:ring-violet-500 dark:border-white/20"
                                             />
                                             <span className="min-w-0 flex-1 text-[11px] break-words text-gray-900 dark:text-white">
                                                 {instName}
@@ -1464,7 +1465,7 @@ function UserModal({
                                             {data.institution_ids.includes(
                                                 inst.id,
                                             ) && (
-                                                <CheckCircle className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                                                <CheckCircle className="h-4 w-4 text-violet-600 dark:text-violet-400" />
                                             )}
                                         </label>
                                     );
@@ -1493,7 +1494,7 @@ function UserModal({
                         <button
                             type="submit"
                             disabled={processing}
-                            className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 px-4 py-2 text-[11px] font-medium text-white shadow-lg shadow-blue-500/20 transition-all hover:scale-105 hover:from-blue-600 hover:to-indigo-700 hover:shadow-blue-500/40 active:scale-95 disabled:opacity-50 disabled:hover:scale-100"
+                            className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-600 px-4 py-2 text-[11px] font-medium text-white shadow-lg shadow-violet-500/20 transition-all hover:scale-105 hover:from-violet-600 hover:to-indigo-700 hover:shadow-violet-500/40 active:scale-95 disabled:opacity-50 disabled:hover:scale-100"
                         >
                             <Save className="h-4 w-4" />
                             {processing
@@ -1564,7 +1565,7 @@ function AssignModal({
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-            <div className="flex max-h-[90vh] w-full max-w-lg flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl dark:border-white/10 dark:bg-slate-800">
+            <div className="flex max-h-[90vh] w-full max-w-lg flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl dark:border-white/10 dark:bg-[#211d2c]">
                 <div className="mb-4 flex flex-shrink-0 items-center justify-between">
                     <div>
                         <h2 className="text-[11px] font-bold text-gray-900 dark:text-white">
@@ -1589,7 +1590,7 @@ function AssignModal({
                         placeholder="Buscar institución por nombre o código..."
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        className="w-full rounded-xl border-2 border-gray-200 bg-white py-2.5 pr-4 pl-10 text-[11px] text-gray-900 transition-all outline-none placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white dark:placeholder:text-neutral-500"
+                        className="w-full rounded-xl border-2 border-gray-200 bg-white py-2.5 pr-4 pl-10 text-[11px] text-gray-900 transition-all outline-none placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-white/10 dark:bg-slate-900 dark:text-white dark:placeholder:text-neutral-500"
                     />
                     {search && (
                         <button
@@ -1615,13 +1616,13 @@ function AssignModal({
                             return (
                                 <label
                                     key={inst.id}
-                                    className="flex cursor-pointer items-center gap-3 p-3 transition-colors hover:bg-blue-50 dark:hover:bg-blue-500/10"
+                                    className="flex cursor-pointer items-center gap-3 p-3 transition-colors hover:bg-violet-50 dark:hover:bg-violet-500/10"
                                 >
                                     <input
                                         type="checkbox"
                                         checked={isChecked}
                                         onChange={() => handleToggle(inst.id)}
-                                        className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 dark:border-white/20"
+                                        className="h-4 w-4 rounded border-gray-300 text-violet-600 focus:ring-violet-500 dark:border-white/20"
                                     />
                                     <div className="min-w-0 flex-1">
                                         <p className="text-[11px] font-medium break-words text-gray-900 dark:text-white">
@@ -1634,7 +1635,7 @@ function AssignModal({
                                         </p>
                                     </div>
                                     {isChecked && (
-                                        <CheckCircle className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                                        <CheckCircle className="h-4 w-4 text-violet-600 dark:text-violet-400" />
                                     )}
                                 </label>
                             );
@@ -1665,7 +1666,7 @@ function AssignModal({
                         </button>
                         <button
                             onClick={onSave}
-                            className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 px-4 py-2 text-[11px] font-medium text-white shadow-lg shadow-blue-500/20 transition-all hover:scale-105 hover:from-blue-600 hover:to-indigo-700 hover:shadow-blue-500/40 active:scale-95"
+                            className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-600 px-4 py-2 text-[11px] font-medium text-white shadow-lg shadow-violet-500/20 transition-all hover:scale-105 hover:from-violet-600 hover:to-indigo-700 hover:shadow-violet-500/40 active:scale-95"
                         >
                             <Save className="h-4 w-4" />
                             Guardar

@@ -63,15 +63,29 @@ test('users can logout', function () {
     $this->assertGuest();
 });
 
-test('users are rate limited', function () {
+test('users can log in despite a previous login rate limit', function () {
     $user = User::factory()->create();
 
     RateLimiter::increment(md5('login'.implode('|', [$user->email, '127.0.0.1'])), amount: 5);
 
     $response = $this->post(route('login.store'), [
         'email' => $user->email,
-        'password' => 'wrong-password',
+        'password' => 'password',
     ]);
 
-    $response->assertTooManyRequests();
+    $response->assertRedirect(route('dashboard', absolute: false));
+    $this->assertAuthenticated();
+});
+
+test('invalid login still fails after previous login rate limit', function () {
+    $user = User::factory()->create();
+
+    RateLimiter::increment(md5('login'.implode('|', [$user->email, '127.0.0.1'])), amount: 5);
+
+    $this->postJson(route('login.store'), [
+        'email' => $user->email,
+        'password' => 'wrong-password',
+    ])->assertUnprocessable()->assertJsonValidationErrors('email');
+
+    $this->assertGuest();
 });

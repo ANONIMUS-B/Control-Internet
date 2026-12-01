@@ -5,28 +5,13 @@ import {
     AlertCircle,
     Clock,
     Building2,
-    Users,
-    TrendingUp,
-    TrendingDown,
-    Minus,
-    UserCog,
-    School,
-    Wifi,
     Download,
     Filter,
-    Search,
     X,
     CalendarDays,
     Calendar,
     ChevronDown,
     ChevronUp,
-    Eye,
-    EyeOff,
-    Printer,
-    RefreshCw,
-    Mail,
-    UserCheck,
-    UserX,
 } from 'lucide-react';
 import { useState, useMemo } from 'react';
 import { BarChart, DoughnutChart, LineChart } from '@/components/Charts';
@@ -73,6 +58,7 @@ interface StatisticsProps {
             observed: number;
             rejected: number;
             total_institutions: number;
+            institutions_with_reports: number;
             total_users: number;
             directors_with_signature: number;
             directors_without_signature: number;
@@ -94,30 +80,36 @@ interface StatisticsProps {
         }>;
     };
     filters?: {
-        month?: string;
-        year?: string;
+        month?: string | number | null;
+        year?: string | number | null;
         status?: string;
     };
     months: Record<number, string>;
     currentYear: number;
 }
 
-export default function Statistics({
+export default function Statistics(props: StatisticsProps) {
+    const key = `${props.filters?.year ?? props.currentYear}-${props.filters?.month ?? ''}`;
+
+    return <StatisticsContent key={key} {...props} />;
+}
+
+function StatisticsContent({
     stats,
     filters = {},
     months,
     currentYear,
 }: StatisticsProps) {
     const [selectedMonth, setSelectedMonth] = useState<string>(
-        filters.month || '',
+        String(filters.month ?? ''),
     );
     const [selectedYear, setSelectedYear] = useState<string>(
-        filters.year || String(currentYear),
+        String(filters.year ?? currentYear),
     );
     const [showInstitutionsWithoutReport, setShowInstitutionsWithoutReport] =
-        useState(true);
+        useState(false);
     const [showPendingInstitutions, setShowPendingInstitutions] =
-        useState(true);
+        useState(false);
 
     const applyFilters = () => {
         router.get(
@@ -149,20 +141,18 @@ export default function Statistics({
     const handleExport = () => {
         const params = new URLSearchParams();
 
-        if (selectedMonth) {
-            params.append('month', selectedMonth);
+        if (filters.month) {
+            params.append('month', String(filters.month));
         }
 
-        if (selectedYear) {
-            params.append('year', selectedYear);
-        }
+        params.append('year', String(filters.year || currentYear));
 
         window.location.href = `/admin/estadisticas/exportar?${params.toString()}`;
     };
 
     const pendingStats = useMemo(() => {
         const total = stats.statusSummary.total_institutions || 0;
-        const withReports = stats.topInstitutions.length || 0;
+        const withReports = stats.statusSummary.institutions_with_reports;
         const withoutReports = stats.institutionsWithoutReport?.length || 0;
         const withPending = stats.pendingInstitutions?.length || 0;
 
@@ -283,7 +273,7 @@ export default function Statistics({
 
     const statusColors: Record<string, string> = {
         pending:
-            'bg-blue-100 dark:bg-blue-500/15 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-500/25',
+            'bg-violet-100 dark:bg-violet-500/15 text-violet-700 dark:text-violet-400 border-violet-200 dark:border-violet-500/25',
         approved:
             'bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/25',
         observed:
@@ -295,7 +285,7 @@ export default function Statistics({
     const roleColors: Record<string, string> = {
         admin: 'bg-purple-100 dark:bg-purple-500/15 text-purple-700 dark:text-purple-400 border-purple-200 dark:border-purple-500/25',
         specialist:
-            'bg-blue-100 dark:bg-blue-500/15 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-500/25',
+            'bg-violet-100 dark:bg-violet-500/15 text-violet-700 dark:text-violet-400 border-violet-200 dark:border-violet-500/25',
         supervisor:
             'bg-amber-100 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-500/25',
         director:
@@ -311,51 +301,29 @@ export default function Statistics({
             <Head title="Estadísticas Generales" />
 
             <div className="p-4 md:p-6" style={{ fontSize: '11px' }}>
-                <div className="mx-auto w-full max-w-7xl space-y-4">
+                <div className="mx-auto w-full max-w-none space-y-4">
                     {/* ===== HEADER ===== */}
-                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
                             <div>
-                                <h1 className="text-[11px] font-bold text-gray-900 dark:text-white">
-                                    📊 Estadísticas Generales
+                                <h1 className="text-lg font-bold text-gray-900 dark:text-white">
+                                    Estadísticas Generales
                                 </h1>
                                 <p className="text-[11px] text-gray-500 dark:text-neutral-400">
-                                    Panel de administración con métricas del
-                                    sistema
+                                    Consulta los reportes y la cobertura de las
+                                    instituciones.
                                 </p>
-                            </div>
-                            <button
-                                onClick={applyFilters}
-                                className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 px-4 py-2.5 text-[11px] font-medium text-white shadow-lg shadow-blue-500/20 transition-all hover:scale-105 hover:from-blue-600 hover:to-indigo-700 hover:shadow-blue-500/40 active:scale-95"
-                            >
-                                <RefreshCw className="h-4 w-4" />
-                                Actualizar
-                            </button>
-                            <div className="flex items-center gap-2">
-                                <button
-                                    onClick={handleExport}
-                                    className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 px-4 py-2.5 text-[11px] font-medium text-white shadow-lg shadow-emerald-500/20 transition-all hover:scale-105 hover:from-emerald-600 hover:to-teal-700 hover:shadow-emerald-500/40 active:scale-95"
-                                >
-                                    <Download className="h-4 w-4" />
-                                    Exportar a Excel
-                                </button>
-                                <button
-                                    onClick={applyFilters}
-                                    className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 px-4 py-2.5 text-[11px] font-medium text-white shadow-lg shadow-blue-500/20 transition-all hover:scale-105 hover:from-blue-600 hover:to-indigo-700 hover:shadow-blue-500/40 active:scale-95"
-                                >
-                                    <RefreshCw className="h-4 w-4" />
-                                    Actualizar
-                                </button>
                             </div>
                         </div>
                     </div>
 
                     {/* ===== FILTROS ===== */}
-                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                         <div className="flex flex-wrap items-center gap-3">
-                            <div className="flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 transition-all focus-within:border-blue-500/50 hover:bg-gray-100 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10">
+                            <div className="flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 transition-all focus-within:border-violet-500/50 hover:bg-gray-100 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10">
                                 <CalendarDays className="h-4 w-4 text-gray-400 dark:text-neutral-400" />
                                 <select
+                                    aria-label="Mes del reporte"
                                     value={selectedMonth}
                                     onChange={(e) =>
                                         setSelectedMonth(e.target.value)
@@ -373,10 +341,13 @@ export default function Statistics({
                                 </select>
                             </div>
 
-                            <div className="flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 transition-all focus-within:border-blue-500/50 hover:bg-gray-100 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10">
+                            <div className="flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 transition-all focus-within:border-violet-500/50 hover:bg-gray-100 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10">
                                 <Calendar className="h-4 w-4 text-gray-400 dark:text-neutral-400" />
                                 <input
                                     type="number"
+                                    aria-label="Año del reporte"
+                                    min={2000}
+                                    max={2100}
                                     value={selectedYear}
                                     onChange={(e) =>
                                         setSelectedYear(e.target.value)
@@ -388,7 +359,7 @@ export default function Statistics({
 
                             <button
                                 onClick={applyFilters}
-                                className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 px-4 py-2.5 text-[11px] font-medium text-white shadow-lg shadow-blue-500/20 transition-all hover:scale-105 hover:from-blue-600 hover:to-indigo-700 hover:shadow-blue-500/40 active:scale-95"
+                                className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-600 px-4 py-2.5 text-[11px] font-medium text-white shadow-lg shadow-violet-500/20 transition-all hover:scale-105 hover:from-violet-600 hover:to-indigo-700 hover:shadow-violet-500/40 active:scale-95"
                             >
                                 <Filter className="h-4 w-4" />
                                 Filtrar
@@ -422,10 +393,11 @@ export default function Statistics({
                                 label: 'Total Reportes',
                                 value: stats.statusSummary.total_reports,
                                 icon: FileText,
-                                bgColor: 'bg-blue-100 dark:bg-blue-500/20',
-                                iconColor: 'text-blue-600 dark:text-blue-400',
+                                bgColor: 'bg-violet-100 dark:bg-violet-500/20',
+                                iconColor:
+                                    'text-violet-600 dark:text-violet-400',
                                 borderColor:
-                                    'border-blue-200 dark:border-blue-500/20',
+                                    'border-violet-200 dark:border-violet-500/20',
                             },
                             {
                                 label: 'Pendientes',
@@ -468,7 +440,7 @@ export default function Statistics({
                         ].map((stat, index) => (
                             <div
                                 key={index}
-                                className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl"
+                                className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl"
                             >
                                 <div className="flex items-center justify-between">
                                     <div>
@@ -536,7 +508,7 @@ export default function Statistics({
                         ].map((stat, index) => (
                             <div
                                 key={index}
-                                className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl"
+                                className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl"
                             >
                                 <div className="flex items-center justify-between">
                                     <div>
@@ -562,33 +534,40 @@ export default function Statistics({
                     {/* ===== INSTITUCIONES SIN REPORTE ===== */}
                     {stats.institutionsWithoutReport &&
                         stats.institutionsWithoutReport.length > 0 && (
-                            <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
-                                <div className="mb-4 flex items-center justify-between">
-                                    <h3 className="flex items-center gap-2 text-[11px] font-bold text-gray-900 dark:text-white">
+                            <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
+                                <button
+                                    type="button"
+                                    aria-expanded={
+                                        showInstitutionsWithoutReport
+                                    }
+                                    aria-controls="institutions-without-report"
+                                    onClick={() =>
+                                        setShowInstitutionsWithoutReport(
+                                            (open) => !open,
+                                        )
+                                    }
+                                    className="flex w-full items-center justify-between gap-4 rounded-lg text-left text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 dark:text-white"
+                                >
+                                    <span className="flex items-center gap-2 text-sm font-semibold">
                                         <AlertCircle className="h-4 w-4 text-rose-500" />
                                         Instituciones Sin Reporte (
                                         {stats.institutionsWithoutReport.length}
                                         )
-                                    </h3>
-                                    <button
-                                        onClick={() =>
-                                            setShowInstitutionsWithoutReport(
-                                                !showInstitutionsWithoutReport,
-                                            )
-                                        }
-                                        className="rounded-xl p-1.5 transition-colors hover:bg-gray-100 dark:hover:bg-white/5"
-                                    >
-                                        {showInstitutionsWithoutReport ? (
-                                            <ChevronUp className="h-4 w-4" />
-                                        ) : (
-                                            <ChevronDown className="h-4 w-4" />
-                                        )}
-                                    </button>
-                                </div>
+                                    </span>
+                                    {showInstitutionsWithoutReport ? (
+                                        <ChevronUp className="h-4 w-4" />
+                                    ) : (
+                                        <ChevronDown className="h-4 w-4" />
+                                    )}
+                                </button>
                                 {showInstitutionsWithoutReport && (
-                                    <div className="overflow-x-auto">
-                                        <table className="w-full text-[11px]">
-                                            <thead>
+                                    <div
+                                        id="institutions-without-report"
+                                        className="mt-4 max-h-96 overflow-auto rounded-lg border border-gray-200 dark:border-white/10"
+                                        tabIndex={0}
+                                    >
+                                        <table className="w-full min-w-[620px] text-[11px] [&_td]:px-3 [&_th]:px-3">
+                                            <thead className="sticky top-0 z-10 bg-gray-50 dark:bg-[#211d2c]">
                                                 <tr className="border-b border-gray-200 dark:border-white/10">
                                                     <th className="py-2 text-left font-semibold text-gray-500 dark:text-neutral-400">
                                                         #
@@ -611,7 +590,7 @@ export default function Statistics({
                                                 {stats.institutionsWithoutReport.map(
                                                     (inst, index) => (
                                                         <tr
-                                                            key={index}
+                                                            key={inst.id}
                                                             className="border-b border-gray-200 transition-colors hover:bg-gray-50 dark:border-white/5 dark:hover:bg-white/5"
                                                         >
                                                             <td className="py-2 text-gray-500 dark:text-neutral-400">
@@ -646,32 +625,37 @@ export default function Statistics({
                     {/* ===== INSTITUCIONES CON PENDIENTES ===== */}
                     {stats.pendingInstitutions &&
                         stats.pendingInstitutions.length > 0 && (
-                            <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
-                                <div className="mb-4 flex items-center justify-between">
-                                    <h3 className="flex items-center gap-2 text-[11px] font-bold text-gray-900 dark:text-white">
+                            <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
+                                <button
+                                    type="button"
+                                    aria-expanded={showPendingInstitutions}
+                                    aria-controls="institutions-with-pending-reports"
+                                    onClick={() =>
+                                        setShowPendingInstitutions(
+                                            (open) => !open,
+                                        )
+                                    }
+                                    className="flex w-full items-center justify-between gap-4 rounded-lg text-left text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 dark:text-white"
+                                >
+                                    <span className="flex items-center gap-2 text-sm font-semibold">
                                         <Clock className="h-4 w-4 text-amber-500" />
                                         Instituciones con Reportes Pendientes (
                                         {stats.pendingInstitutions.length})
-                                    </h3>
-                                    <button
-                                        onClick={() =>
-                                            setShowPendingInstitutions(
-                                                !showPendingInstitutions,
-                                            )
-                                        }
-                                        className="rounded-xl p-1.5 transition-colors hover:bg-gray-100 dark:hover:bg-white/5"
-                                    >
-                                        {showPendingInstitutions ? (
-                                            <ChevronUp className="h-4 w-4" />
-                                        ) : (
-                                            <ChevronDown className="h-4 w-4" />
-                                        )}
-                                    </button>
-                                </div>
+                                    </span>
+                                    {showPendingInstitutions ? (
+                                        <ChevronUp className="h-4 w-4" />
+                                    ) : (
+                                        <ChevronDown className="h-4 w-4" />
+                                    )}
+                                </button>
                                 {showPendingInstitutions && (
-                                    <div className="overflow-x-auto">
-                                        <table className="w-full text-[11px]">
-                                            <thead>
+                                    <div
+                                        id="institutions-with-pending-reports"
+                                        className="mt-4 max-h-96 overflow-auto rounded-lg border border-gray-200 dark:border-white/10"
+                                        tabIndex={0}
+                                    >
+                                        <table className="w-full min-w-[620px] text-[11px] [&_td]:px-3 [&_th]:px-3">
+                                            <thead className="sticky top-0 z-10 bg-gray-50 dark:bg-[#211d2c]">
                                                 <tr className="border-b border-gray-200 dark:border-white/10">
                                                     <th className="py-2 text-left font-semibold text-gray-500 dark:text-neutral-400">
                                                         #
@@ -694,7 +678,7 @@ export default function Statistics({
                                                 {stats.pendingInstitutions.map(
                                                     (inst, index) => (
                                                         <tr
-                                                            key={index}
+                                                            key={inst.id}
                                                             className="border-b border-gray-200 transition-colors hover:bg-gray-50 dark:border-white/5 dark:hover:bg-white/5"
                                                         >
                                                             <td className="py-2 text-gray-500 dark:text-neutral-400">
@@ -728,14 +712,14 @@ export default function Statistics({
 
                     {/* ===== GRÁFICOS ===== */}
                     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                             <h3 className="mb-4 text-[11px] font-bold text-gray-900 dark:text-white">
                                 📊 Reportes por Mes
                             </h3>
                             <BarChart data={barChartData} height={280} />
                         </div>
 
-                        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                             <h3 className="mb-4 text-[11px] font-bold text-gray-900 dark:text-white">
                                 🎯 Distribución de Estados
                             </h3>
@@ -745,14 +729,14 @@ export default function Statistics({
 
                     {/* ===== SEGUNDA FILA DE GRÁFICOS ===== */}
                     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                             <h3 className="mb-4 text-[11px] font-bold text-gray-900 dark:text-white">
                                 📈 Tendencia de Reportes
                             </h3>
                             <LineChart data={lineChartData} height={280} />
                         </div>
 
-                        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                             <h3 className="mb-4 text-[11px] font-bold text-gray-900 dark:text-white">
                                 🏫 Instituciones por Nivel
                             </h3>
@@ -763,7 +747,7 @@ export default function Statistics({
                     {/* ===== TABLAS DE DATOS ===== */}
                     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                         {/* Top Instituciones */}
-                        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                             <h3 className="mb-4 text-[11px] font-bold text-gray-900 dark:text-white">
                                 🏆 Top 10 Instituciones con más Reportes
                             </h3>
@@ -801,7 +785,7 @@ export default function Statistics({
                                                     <td className="py-2 text-gray-500 dark:text-neutral-400">
                                                         {inst.district}
                                                     </td>
-                                                    <td className="py-2 text-right font-bold text-blue-600 dark:text-blue-400">
+                                                    <td className="py-2 text-right font-bold text-violet-600 dark:text-violet-400">
                                                         {inst.total}
                                                     </td>
                                                 </tr>
@@ -823,7 +807,7 @@ export default function Statistics({
                         </div>
 
                         {/* Reportes por Distrito */}
-                        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                             <h3 className="mb-4 text-[11px] font-bold text-gray-900 dark:text-white">
                                 📍 Reportes por Distrito
                             </h3>
@@ -833,10 +817,10 @@ export default function Statistics({
                                         stats.reportsByDistrict[0]?.total || 1;
                                     const percentage = (item.total / max) * 100;
                                     const colors = [
-                                        'bg-blue-500',
+                                        'bg-violet-600',
                                         'bg-emerald-500',
                                         'bg-amber-500',
-                                        'bg-purple-500',
+                                        'bg-fuchsia-500',
                                         'bg-rose-500',
                                     ];
 
@@ -846,7 +830,7 @@ export default function Statistics({
                                                 <span className="font-medium text-gray-900 dark:text-white">
                                                     {item.district}
                                                 </span>
-                                                <span className="font-bold text-blue-600 dark:text-blue-400">
+                                                <span className="font-bold text-violet-600 dark:text-violet-400">
                                                     {item.total}
                                                 </span>
                                             </div>
@@ -871,7 +855,7 @@ export default function Statistics({
                     </div>
 
                     {/* ===== USUARIOS POR ROL ===== */}
-                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                         <h3 className="mb-4 text-[11px] font-bold text-gray-900 dark:text-white">
                             👥 Usuarios por Rol
                         </h3>
@@ -899,7 +883,7 @@ export default function Statistics({
                     </div>
 
                     {/* ===== RESUMEN DE ESTADOS ===== */}
-                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-slate-800/50 dark:shadow-2xl">
+                    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-[#211d2c]/80 dark:shadow-2xl">
                         <h3 className="mb-4 text-[11px] font-bold text-gray-900 dark:text-white">
                             📋 Resumen de Estados de Reportes
                         </h3>
