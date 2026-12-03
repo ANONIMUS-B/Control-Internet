@@ -26,6 +26,7 @@ class ReportPeriodController extends Controller
 
         return Inertia::render('Admin/ReportPeriods/Index', [
             'periods' => $periods,
+            'today' => now()->toDateString(),
             'flash' => [
                 'success' => session('success'),
                 'error' => session('error'),
@@ -129,7 +130,7 @@ class ReportPeriodController extends Controller
         $period->update([
             'start_date' => Carbon::parse($validated['start_date']),
             'end_date' => Carbon::parse($validated['end_date']),
-            'is_active' => $validated['is_active'] ?? true,
+            'is_active' => $validated['is_active'] ?? $period->is_active,
             'message' => $validated['message'] ?? null,
             'updated_by' => $user->id,
         ]);

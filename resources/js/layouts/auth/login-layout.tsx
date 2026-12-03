@@ -95,7 +95,7 @@ export default function LoginLayout({
         <main
             onPointerMove={moveScene}
             onPointerLeave={resetScene}
-            className="relative isolate flex min-h-svh items-center justify-center overflow-hidden bg-[linear-gradient(120deg,#ed168a_0%,#a014bc_38%,#4520d6_68%,#2411a3_100%)] px-4 py-6 sm:px-6"
+            className="login-scene relative isolate flex min-h-svh items-center justify-center overflow-hidden bg-[linear-gradient(120deg,#ed168a_0%,#a014bc_38%,#4520d6_68%,#2411a3_100%)] px-4 py-6 sm:px-6"
         >
             <style>{`
                 @keyframes login-fiber-flow {
@@ -134,6 +134,23 @@ export default function LoginLayout({
                 }
                 .login-wifi-wave {
                     animation: login-wave-breathe 4.4s ease-in-out infinite;
+                }
+                .login-scene:has(.login-input:focus) .login-fiber-stream,
+                .login-scene:has(.login-input:focus) .login-node-ripple,
+                .login-scene:has(.login-input:focus) .login-wifi-wave {
+                    animation-play-state: paused;
+                }
+                @media (pointer: coarse), (max-width: 767px) {
+                    .login-layer-back { display: none; }
+                    .login-fiber-stream,
+                    .login-node-ripple,
+                    .login-wifi-wave { animation: none; }
+                    .login-layer-mid [filter] { filter: none; }
+                    .login-card {
+                        -webkit-backdrop-filter: none;
+                        backdrop-filter: none;
+                        background: rgba(43, 20, 115, 0.86);
+                    }
                 }
                 @media (prefers-reduced-motion: reduce) {
                     .login-layer-back,
@@ -457,7 +474,7 @@ export default function LoginLayout({
             </Link>
 
             {/* Tarjeta Central Glassmorphism (amplia y sin textos añadidos) */}
-            <section className="relative z-10 mt-12 w-full max-w-xl rounded-[2rem] border border-white/30 bg-gradient-to-br from-white/24 via-white/14 to-[#1d0c6b]/35 px-7 py-8 text-white shadow-[0_28px_80px_-12px_rgba(20,7,78,0.45),inset_0_1px_0_rgba(255,255,255,0.4)] backdrop-blur-2xl sm:mt-0 sm:px-14 sm:py-10">
+            <section className="login-card relative z-10 mt-12 w-full max-w-xl rounded-[2rem] border border-white/30 bg-gradient-to-br from-white/24 via-white/14 to-[#1d0c6b]/35 px-7 py-8 text-white shadow-[0_28px_80px_-12px_rgba(20,7,78,0.45),inset_0_1px_0_rgba(255,255,255,0.4)] backdrop-blur-2xl sm:mt-0 sm:px-14 sm:py-10">
                 <div className="mx-auto w-full max-w-[380px]">
                     <div className="mb-5 flex flex-col items-center text-center">
                         <div className="mb-3 flex size-13 items-center justify-center rounded-2xl bg-white/95 p-1.5 shadow-lg ring-4 shadow-indigo-950/25 ring-white/20">

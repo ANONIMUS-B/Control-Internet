@@ -8,11 +8,9 @@ import {
     XCircle,
     AlertCircle,
     Search,
-    Filter,
     X,
     Clock,
     RefreshCw,
-    Settings2,
     ChevronLeft,
     ChevronRight,
     LayoutGrid,
@@ -21,9 +19,6 @@ import {
     Flame,
     Info,
     Calendar,
-    ArrowUpRight,
-    SlidersHorizontal,
-    Check,
 } from 'lucide-react';
 import { useState, useMemo } from 'react';
 import { dashboard } from '@/routes';
@@ -46,6 +41,7 @@ interface Period {
 
 interface Props {
     periods: Period[];
+    today: string;
     flash?: {
         success?: string;
         error?: string;
@@ -82,7 +78,7 @@ const MONTH_GRADIENTS = [
     'from-violet-500 to-purple-600', // Dic
 ];
 
-export default function Index({ periods = [], flash }: Props) {
+export default function Index({ periods = [], flash, today }: Props) {
     const [searchTerm, setSearchTerm] = useState('');
     const [filterStatus, setFilterStatus] = useState<string>('all');
     const [selectedYear, setSelectedYear] = useState<string>('all');
@@ -96,11 +92,13 @@ export default function Index({ periods = [], flash }: Props) {
         flash?.error || null,
     );
 
-    const periodsArray = Array.isArray(periods) ? periods : [];
+    const periodsArray = useMemo(
+        () => (Array.isArray(periods) ? periods : []),
+        [periods],
+    );
 
     // Fechas actuales para calcular vigencia
-    const now = new Date();
-    const todayStr = now.toISOString().split('T')[0];
+    const todayStr = today;
 
     // Computar estados dinámicos para cada período
     const enrichedPeriods = useMemo(() => {
@@ -468,7 +466,11 @@ export default function Index({ periods = [], flash }: Props) {
                             />
                             {searchTerm && (
                                 <button
-                                    onClick={() => setSearchTerm('')}
+                                    onClick={() => {
+                                        setSearchTerm('');
+                                        setCurrentPage(1);
+                                    }}
+                                    aria-label="Limpiar búsqueda"
                                     className="absolute top-1/2 right-3 -translate-y-1/2 p-0.5 text-gray-400 hover:text-gray-600"
                                 >
                                     <X className="h-3.5 w-3.5" />
@@ -503,6 +505,7 @@ export default function Index({ periods = [], flash }: Props) {
                             {/* Selector de Año */}
                             {availableYears.length > 1 && (
                                 <select
+                                    aria-label="Filtrar por año"
                                     value={selectedYear}
                                     onChange={(e) => {
                                         setSelectedYear(e.target.value);
@@ -539,7 +542,11 @@ export default function Index({ periods = [], flash }: Props) {
                         {/* Toggle Grid vs Table */}
                         <div className="flex shrink-0 items-center gap-1 self-end rounded-xl border border-gray-200 bg-gray-50 p-1 lg:self-auto dark:border-white/10 dark:bg-slate-900/50">
                             <button
-                                onClick={() => setViewMode('grid')}
+                                onClick={() => {
+                                    setViewMode('grid');
+                                    setCurrentPage(1);
+                                }}
+                                aria-pressed={viewMode === 'grid'}
                                 className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-all ${
                                     viewMode === 'grid'
                                         ? 'bg-white text-indigo-600 shadow-sm dark:bg-[#211d2c] dark:text-indigo-400'
@@ -551,7 +558,11 @@ export default function Index({ periods = [], flash }: Props) {
                                 <span>Tarjetas</span>
                             </button>
                             <button
-                                onClick={() => setViewMode('table')}
+                                onClick={() => {
+                                    setViewMode('table');
+                                    setCurrentPage(1);
+                                }}
+                                aria-pressed={viewMode === 'table'}
                                 className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-all ${
                                     viewMode === 'table'
                                         ? 'bg-white text-indigo-600 shadow-sm dark:bg-[#211d2c] dark:text-indigo-400'
