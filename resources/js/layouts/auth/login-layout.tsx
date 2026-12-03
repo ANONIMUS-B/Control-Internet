@@ -141,7 +141,7 @@ export default function LoginLayout({
                     animation-play-state: paused;
                 }
                 @media (pointer: coarse), (max-width: 767px) {
-                    .login-layer-back { display: none; }
+                    .login-layer-back, .login-layer-mid, .login-layer-front, .login-grid { display: none; }
                     .login-fiber-stream,
                     .login-node-ripple,
                     .login-wifi-wave { animation: none; }
@@ -176,7 +176,7 @@ export default function LoginLayout({
                 </div>
 
                 {/* Cuadrícula sutil de red e infraestructura */}
-                <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.06)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)] [background-size:60px_60px]" />
+                <div className="login-grid absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.06)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)] [background-size:60px_60px]" />
 
                 {/* Red de Fibra Óptica, Señales Wi-Fi y Nodos Escolares */}
                 <svg
