@@ -65,9 +65,11 @@ export default function Login({ status, canResetPassword }: Props) {
                                 type="email"
                                 name="email"
                                 required
-                                autoFocus
                                 tabIndex={1}
                                 autoComplete="email"
+                                autoCapitalize="none"
+                                autoCorrect="off"
+                                spellCheck={false}
                                 placeholder="ejemplo@ugelambo.gob.pe"
                                 className="login-input h-11 rounded-xl border-white/25 bg-white/14 pl-10 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition-all placeholder:text-white/60 hover:border-white/40 focus-visible:border-amber-300 focus-visible:bg-white/20 focus-visible:ring-2 focus-visible:ring-amber-300/30 dark:bg-white/14"
                             />

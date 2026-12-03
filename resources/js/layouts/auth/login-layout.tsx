@@ -1,9 +1,26 @@
 import { Link } from '@inertiajs/react';
 import { Wifi } from 'lucide-react';
-import { useRef } from 'react';
+import { useRef, useSyncExternalStore } from 'react';
 import type { CSSProperties, PointerEvent } from 'react';
 import { home } from '@/routes';
 import type { AuthLayoutProps } from '@/types';
+
+const MOBILE_SCENE_QUERY = '(pointer: coarse), (max-width: 767px)';
+
+function subscribeToMobileScene(callback: () => void): () => void {
+    const media = window.matchMedia(MOBILE_SCENE_QUERY);
+    media.addEventListener('change', callback);
+
+    return () => media.removeEventListener('change', callback);
+}
+
+function isMobileScene(): boolean {
+    return window.matchMedia(MOBILE_SCENE_QUERY).matches;
+}
+
+function serverScene(): boolean {
+    return false;
+}
 
 const FIBER_ARCS = [
     {
@@ -69,6 +86,11 @@ export default function LoginLayout({
     description,
 }: AuthLayoutProps) {
     const backgroundRef = useRef<HTMLDivElement>(null);
+    const useLightweightScene = useSyncExternalStore(
+        subscribeToMobileScene,
+        isMobileScene,
+        serverScene,
+    );
 
     const moveScene = (event: PointerEvent<HTMLElement>) => {
         if (event.pointerType !== 'mouse' || !backgroundRef.current) {
@@ -135,9 +157,9 @@ export default function LoginLayout({
                 .login-wifi-wave {
                     animation: login-wave-breathe 4.4s ease-in-out infinite;
                 }
-                .login-scene:has(.login-input:focus) .login-fiber-stream,
-                .login-scene:has(.login-input:focus) .login-node-ripple,
-                .login-scene:has(.login-input:focus) .login-wifi-wave {
+                .login-scene:focus-within .login-fiber-stream,
+                .login-scene:focus-within .login-node-ripple,
+                .login-scene:focus-within .login-wifi-wave {
                     animation-play-state: paused;
                 }
                 @media (pointer: coarse), (max-width: 767px) {
@@ -163,306 +185,311 @@ export default function LoginLayout({
             `}</style>
 
             {/* Fondo Temático: Conectividad Escolar, Red de Fibra Óptica y Valles de Ambo */}
-            <div
-                ref={backgroundRef}
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 overflow-hidden"
-            >
-                {/* Brillos suaves coherentes con la paleta base */}
-                <div className="login-layer-back absolute inset-0">
-                    <div className="absolute -top-24 left-[8%] h-96 w-96 rounded-full bg-[#ff4db8]/25 blur-[110px]" />
-                    <div className="absolute right-[6%] bottom-[12%] h-[420px] w-[420px] rounded-full bg-[#38bdf8]/20 blur-[120px]" />
-                    <div className="absolute top-[38%] left-1/2 h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2411a3]/30 blur-[110px]" />
-                </div>
-
-                {/* Cuadrícula sutil de red e infraestructura */}
-                <div className="login-grid absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.06)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)] [background-size:60px_60px]" />
-
-                {/* Red de Fibra Óptica, Señales Wi-Fi y Nodos Escolares */}
-                <svg
-                    viewBox="0 0 1440 900"
-                    preserveAspectRatio="xMidYMid slice"
-                    className="login-layer-mid absolute inset-0 h-full w-full"
-                    fill="none"
+            {!useLightweightScene && (
+                <div
+                    ref={backgroundRef}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 overflow-hidden"
                 >
-                    <defs>
-                        <filter
-                            id="connectivity-glow"
-                            x="-40%"
-                            y="-40%"
-                            width="180%"
-                            height="180%"
+                    {/* Brillos suaves coherentes con la paleta base */}
+                    <div className="login-layer-back absolute inset-0">
+                        <div className="absolute -top-24 left-[8%] h-96 w-96 rounded-full bg-[#ff4db8]/25 blur-[110px]" />
+                        <div className="absolute right-[6%] bottom-[12%] h-[420px] w-[420px] rounded-full bg-[#38bdf8]/20 blur-[120px]" />
+                        <div className="absolute top-[38%] left-1/2 h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2411a3]/30 blur-[110px]" />
+                    </div>
+
+                    {/* Cuadrícula sutil de red e infraestructura */}
+                    <div className="login-grid absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.06)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)] [background-size:60px_60px]" />
+
+                    {/* Red de Fibra Óptica, Señales Wi-Fi y Nodos Escolares */}
+                    <svg
+                        viewBox="0 0 1440 900"
+                        preserveAspectRatio="xMidYMid slice"
+                        className="login-layer-mid absolute inset-0 h-full w-full"
+                        fill="none"
+                    >
+                        <defs>
+                            <filter
+                                id="connectivity-glow"
+                                x="-40%"
+                                y="-40%"
+                                width="180%"
+                                height="180%"
+                            >
+                                <feGaussianBlur
+                                    stdDeviation="3"
+                                    result="blur"
+                                />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs>
+
+                        {/* Ondas Wi-Fi concéntricas — zona superior izquierda */}
+                        <g
+                            transform="translate(285, 265)"
+                            stroke="#ffffff"
+                            strokeLinecap="round"
+                            fill="none"
                         >
-                            <feGaussianBlur stdDeviation="3" result="blur" />
-                            <feMerge>
-                                <feMergeNode in="blur" />
-                                <feMergeNode in="SourceGraphic" />
-                            </feMerge>
-                        </filter>
-                    </defs>
-
-                    {/* Ondas Wi-Fi concéntricas — zona superior izquierda */}
-                    <g
-                        transform="translate(285, 265)"
-                        stroke="#ffffff"
-                        strokeLinecap="round"
-                        fill="none"
-                    >
-                        <circle
-                            r="42"
-                            strokeWidth="1.4"
-                            className="login-wifi-wave"
-                        />
-                        <circle
-                            r="84"
-                            strokeWidth="1.15"
-                            strokeDasharray="6 10"
-                            className="login-wifi-wave"
-                            style={{ animationDelay: '-1.2s' }}
-                        />
-                        <circle
-                            r="132"
-                            strokeWidth="1"
-                            strokeDasharray="4 14"
-                            className="login-wifi-wave"
-                            style={{ animationDelay: '-2.4s' }}
-                        />
-                    </g>
-
-                    {/* Ondas Wi-Fi concéntricas — zona superior derecha */}
-                    <g
-                        transform="translate(1255, 215)"
-                        stroke="#ffffff"
-                        strokeLinecap="round"
-                        fill="none"
-                    >
-                        <circle
-                            r="38"
-                            strokeWidth="1.4"
-                            className="login-wifi-wave"
-                            style={{ animationDelay: '-0.6s' }}
-                        />
-                        <circle
-                            r="78"
-                            strokeWidth="1.15"
-                            strokeDasharray="6 10"
-                            className="login-wifi-wave"
-                            style={{ animationDelay: '-1.8s' }}
-                        />
-                        <circle
-                            r="124"
-                            strokeWidth="1"
-                            strokeDasharray="4 14"
-                            className="login-wifi-wave"
-                            style={{ animationDelay: '-3s' }}
-                        />
-                    </g>
-
-                    {/* Enlaces de fibra óptica con flujo luminoso */}
-                    {FIBER_ARCS.map((arc, idx) => (
-                        <g key={idx}>
-                            <path
-                                d={arc.d}
-                                stroke="rgba(255,255,255,0.16)"
-                                strokeWidth="1.35"
+                            <circle
+                                r="42"
+                                strokeWidth="1.4"
+                                className="login-wifi-wave"
                             />
-                            <path
-                                d={arc.d}
-                                stroke={arc.color}
-                                strokeWidth="2.4"
-                                strokeLinecap="round"
-                                filter="url(#connectivity-glow)"
-                                className="login-fiber-stream"
-                                style={
-                                    {
-                                        '--flow-delay': arc.delay,
-                                        '--flow-duration': arc.duration,
-                                    } as CSSProperties
-                                }
-                                opacity="0.88"
+                            <circle
+                                r="84"
+                                strokeWidth="1.15"
+                                strokeDasharray="6 10"
+                                className="login-wifi-wave"
+                                style={{ animationDelay: '-1.2s' }}
+                            />
+                            <circle
+                                r="132"
+                                strokeWidth="1"
+                                strokeDasharray="4 14"
+                                className="login-wifi-wave"
+                                style={{ animationDelay: '-2.4s' }}
                             />
                         </g>
-                    ))}
 
-                    {/* Íconos minimalistas de Instituciones Educativas conectadas (izquierda y derecha) */}
-                    <g
-                        transform="translate(173, 636)"
-                        stroke="rgba(255,255,255,0.45)"
-                        strokeWidth="1.5"
-                        fill="rgba(36,17,163,0.35)"
-                    >
-                        <rect x="0" y="0" width="44" height="44" rx="12" />
-                        <path
-                            d="M11 21 L22 13 L33 21 M14 21 V31 H30 V21 M20 31 V25 H24 V31"
-                            fill="none"
+                        {/* Ondas Wi-Fi concéntricas — zona superior derecha */}
+                        <g
+                            transform="translate(1255, 215)"
+                            stroke="#ffffff"
                             strokeLinecap="round"
-                            strokeLinejoin="round"
-                        />
-                    </g>
-
-                    <g
-                        transform="translate(1203, 631)"
-                        stroke="rgba(255,255,255,0.45)"
-                        strokeWidth="1.5"
-                        fill="rgba(36,17,163,0.35)"
-                    >
-                        <rect x="0" y="0" width="44" height="44" rx="12" />
-                        <path
-                            d="M11 21 L22 13 L33 21 M14 21 V31 H30 V21 M20 31 V25 H24 V31"
                             fill="none"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        />
-                    </g>
+                        >
+                            <circle
+                                r="38"
+                                strokeWidth="1.4"
+                                className="login-wifi-wave"
+                                style={{ animationDelay: '-0.6s' }}
+                            />
+                            <circle
+                                r="78"
+                                strokeWidth="1.15"
+                                strokeDasharray="6 10"
+                                className="login-wifi-wave"
+                                style={{ animationDelay: '-1.8s' }}
+                            />
+                            <circle
+                                r="124"
+                                strokeWidth="1"
+                                strokeDasharray="4 14"
+                                className="login-wifi-wave"
+                                style={{ animationDelay: '-3s' }}
+                            />
+                        </g>
 
-                    {/* Ícono de antena / señal Wi-Fi institucional izquierda */}
-                    <g
-                        transform="translate(265, 245)"
-                        stroke="rgba(255,255,255,0.55)"
-                        strokeWidth="1.6"
-                        fill="rgba(36,17,163,0.35)"
-                    >
-                        <rect x="0" y="0" width="40" height="40" rx="12" />
-                        <path
-                            d="M12 18 A11 11 0 0 1 28 18 M15 22 A7 7 0 0 1 25 22"
-                            fill="none"
-                            strokeLinecap="round"
-                        />
-                        <circle cx="20" cy="26" r="1.6" fill="#fbbf24" />
-                    </g>
+                        {/* Enlaces de fibra óptica con flujo luminoso */}
+                        {FIBER_ARCS.map((arc, idx) => (
+                            <g key={idx}>
+                                <path
+                                    d={arc.d}
+                                    stroke="rgba(255,255,255,0.16)"
+                                    strokeWidth="1.35"
+                                />
+                                <path
+                                    d={arc.d}
+                                    stroke={arc.color}
+                                    strokeWidth="2.4"
+                                    strokeLinecap="round"
+                                    filter="url(#connectivity-glow)"
+                                    className="login-fiber-stream"
+                                    style={
+                                        {
+                                            '--flow-delay': arc.delay,
+                                            '--flow-duration': arc.duration,
+                                        } as CSSProperties
+                                    }
+                                    opacity="0.88"
+                                />
+                            </g>
+                        ))}
 
-                    {/* Ícono de señal Wi-Fi institucional derecha */}
-                    <g
-                        transform="translate(1235, 195)"
-                        stroke="rgba(255,255,255,0.55)"
-                        strokeWidth="1.6"
-                        fill="rgba(36,17,163,0.35)"
-                    >
-                        <rect x="0" y="0" width="40" height="40" rx="12" />
-                        <path
-                            d="M12 18 A11 11 0 0 1 28 18 M15 22 A7 7 0 0 1 25 22"
-                            fill="none"
-                            strokeLinecap="round"
-                        />
-                        <circle cx="20" cy="26" r="1.6" fill="#38bdf8" />
-                    </g>
+                        {/* Íconos minimalistas de Instituciones Educativas conectadas (izquierda y derecha) */}
+                        <g
+                            transform="translate(173, 636)"
+                            stroke="rgba(255,255,255,0.45)"
+                            strokeWidth="1.5"
+                            fill="rgba(36,17,163,0.35)"
+                        >
+                            <rect x="0" y="0" width="44" height="44" rx="12" />
+                            <path
+                                d="M11 21 L22 13 L33 21 M14 21 V31 H30 V21 M20 31 V25 H24 V31"
+                                fill="none"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            />
+                        </g>
 
-                    {/* Nodos luminosos de la red */}
-                    {CONNECTIVITY_NODES.map((node, idx) => (
-                        <g key={idx}>
-                            {node.pulse && (
+                        <g
+                            transform="translate(1203, 631)"
+                            stroke="rgba(255,255,255,0.45)"
+                            strokeWidth="1.5"
+                            fill="rgba(36,17,163,0.35)"
+                        >
+                            <rect x="0" y="0" width="44" height="44" rx="12" />
+                            <path
+                                d="M11 21 L22 13 L33 21 M14 21 V31 H30 V21 M20 31 V25 H24 V31"
+                                fill="none"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            />
+                        </g>
+
+                        {/* Ícono de antena / señal Wi-Fi institucional izquierda */}
+                        <g
+                            transform="translate(265, 245)"
+                            stroke="rgba(255,255,255,0.55)"
+                            strokeWidth="1.6"
+                            fill="rgba(36,17,163,0.35)"
+                        >
+                            <rect x="0" y="0" width="40" height="40" rx="12" />
+                            <path
+                                d="M12 18 A11 11 0 0 1 28 18 M15 22 A7 7 0 0 1 25 22"
+                                fill="none"
+                                strokeLinecap="round"
+                            />
+                            <circle cx="20" cy="26" r="1.6" fill="#fbbf24" />
+                        </g>
+
+                        {/* Ícono de señal Wi-Fi institucional derecha */}
+                        <g
+                            transform="translate(1235, 195)"
+                            stroke="rgba(255,255,255,0.55)"
+                            strokeWidth="1.6"
+                            fill="rgba(36,17,163,0.35)"
+                        >
+                            <rect x="0" y="0" width="40" height="40" rx="12" />
+                            <path
+                                d="M12 18 A11 11 0 0 1 28 18 M15 22 A7 7 0 0 1 25 22"
+                                fill="none"
+                                strokeLinecap="round"
+                            />
+                            <circle cx="20" cy="26" r="1.6" fill="#38bdf8" />
+                        </g>
+
+                        {/* Nodos luminosos de la red */}
+                        {CONNECTIVITY_NODES.map((node, idx) => (
+                            <g key={idx}>
+                                {node.pulse && (
+                                    <circle
+                                        cx={node.x}
+                                        cy={node.y}
+                                        r={node.r + 2}
+                                        stroke={node.color}
+                                        strokeWidth="1.5"
+                                        className="login-node-ripple"
+                                        style={{
+                                            animationDelay: `${idx * -0.5}s`,
+                                        }}
+                                    />
+                                )}
                                 <circle
                                     cx={node.x}
                                     cy={node.y}
-                                    r={node.r + 2}
-                                    stroke={node.color}
-                                    strokeWidth="1.5"
-                                    className="login-node-ripple"
-                                    style={{
-                                        animationDelay: `${idx * -0.5}s`,
-                                    }}
+                                    r={node.r + 4}
+                                    fill={node.color}
+                                    opacity="0.22"
                                 />
-                            )}
-                            <circle
-                                cx={node.x}
-                                cy={node.y}
-                                r={node.r + 4}
-                                fill={node.color}
-                                opacity="0.22"
-                            />
-                            <circle
-                                cx={node.x}
-                                cy={node.y}
-                                r={node.r}
-                                fill={node.color}
-                                filter="url(#connectivity-glow)"
-                            />
-                            <circle
-                                cx={node.x}
-                                cy={node.y}
-                                r={Math.max(1.8, node.r - 3)}
-                                fill="#ffffff"
-                            />
-                        </g>
-                    ))}
-                </svg>
+                                <circle
+                                    cx={node.x}
+                                    cy={node.y}
+                                    r={node.r}
+                                    fill={node.color}
+                                    filter="url(#connectivity-glow)"
+                                />
+                                <circle
+                                    cx={node.x}
+                                    cy={node.y}
+                                    r={Math.max(1.8, node.r - 3)}
+                                    fill="#ffffff"
+                                />
+                            </g>
+                        ))}
+                    </svg>
 
-                {/* Relieve Andino estilizado en la base (valles de Ambo en nuestra gama índigo-violeta) */}
-                <svg
-                    viewBox="0 0 1440 300"
-                    preserveAspectRatio="none"
-                    className="login-layer-front absolute right-[-3%] bottom-[-1%] left-[-3%] h-[32vh] min-h-[180px] w-[106%]"
-                    fill="none"
-                >
-                    <defs>
-                        <linearGradient
-                            id="ambo-ridge-far"
-                            x1="0%"
-                            y1="0%"
-                            x2="100%"
-                            y2="0%"
-                        >
-                            <stop
-                                offset="0%"
-                                stopColor="#7a1588"
-                                stopOpacity="0.34"
-                            />
-                            <stop
-                                offset="50%"
-                                stopColor="#35189e"
-                                stopOpacity="0.42"
-                            />
-                            <stop
-                                offset="100%"
-                                stopColor="#1b0d75"
-                                stopOpacity="0.48"
-                            />
-                        </linearGradient>
-                        <linearGradient
-                            id="ambo-ridge-near"
-                            x1="0%"
-                            y1="0%"
-                            x2="100%"
-                            y2="100%"
-                        >
-                            <stop
-                                offset="0%"
-                                stopColor="#3e1175"
-                                stopOpacity="0.58"
-                            />
-                            <stop
-                                offset="55%"
-                                stopColor="#210e78"
-                                stopOpacity="0.72"
-                            />
-                            <stop
-                                offset="100%"
-                                stopColor="#150854"
-                                stopOpacity="0.82"
-                            />
-                        </linearGradient>
-                    </defs>
+                    {/* Relieve Andino estilizado en la base (valles de Ambo en nuestra gama índigo-violeta) */}
+                    <svg
+                        viewBox="0 0 1440 300"
+                        preserveAspectRatio="none"
+                        className="login-layer-front absolute right-[-3%] bottom-[-1%] left-[-3%] h-[32vh] min-h-[180px] w-[106%]"
+                        fill="none"
+                    >
+                        <defs>
+                            <linearGradient
+                                id="ambo-ridge-far"
+                                x1="0%"
+                                y1="0%"
+                                x2="100%"
+                                y2="0%"
+                            >
+                                <stop
+                                    offset="0%"
+                                    stopColor="#7a1588"
+                                    stopOpacity="0.34"
+                                />
+                                <stop
+                                    offset="50%"
+                                    stopColor="#35189e"
+                                    stopOpacity="0.42"
+                                />
+                                <stop
+                                    offset="100%"
+                                    stopColor="#1b0d75"
+                                    stopOpacity="0.48"
+                                />
+                            </linearGradient>
+                            <linearGradient
+                                id="ambo-ridge-near"
+                                x1="0%"
+                                y1="0%"
+                                x2="100%"
+                                y2="100%"
+                            >
+                                <stop
+                                    offset="0%"
+                                    stopColor="#3e1175"
+                                    stopOpacity="0.58"
+                                />
+                                <stop
+                                    offset="55%"
+                                    stopColor="#210e78"
+                                    stopOpacity="0.72"
+                                />
+                                <stop
+                                    offset="100%"
+                                    stopColor="#150854"
+                                    stopOpacity="0.82"
+                                />
+                            </linearGradient>
+                        </defs>
 
-                    <path
-                        d="M0 175 L160 105 L315 148 L485 78 L665 142 L845 92 L1035 152 L1220 76 L1440 132 L1440 300 L0 300 Z"
-                        fill="url(#ambo-ridge-far)"
-                    />
-                    <path
-                        d="M0 175 L160 105 L315 148 L485 78 L665 142 L845 92 L1035 152 L1220 76 L1440 132"
-                        stroke="rgba(255,255,255,0.2)"
-                        strokeWidth="1.2"
-                    />
-                    <path
-                        d="M0 230 Q260 165 520 218 T1040 198 T1440 222 L1440 300 L0 300 Z"
-                        fill="url(#ambo-ridge-near)"
-                    />
-                    <path
-                        d="M0 230 Q260 165 520 218 T1040 198 T1440 222"
-                        stroke="rgba(255,255,255,0.16)"
-                        strokeWidth="1"
-                    />
-                </svg>
-            </div>
+                        <path
+                            d="M0 175 L160 105 L315 148 L485 78 L665 142 L845 92 L1035 152 L1220 76 L1440 132 L1440 300 L0 300 Z"
+                            fill="url(#ambo-ridge-far)"
+                        />
+                        <path
+                            d="M0 175 L160 105 L315 148 L485 78 L665 142 L845 92 L1035 152 L1220 76 L1440 132"
+                            stroke="rgba(255,255,255,0.2)"
+                            strokeWidth="1.2"
+                        />
+                        <path
+                            d="M0 230 Q260 165 520 218 T1040 198 T1440 222 L1440 300 L0 300 Z"
+                            fill="url(#ambo-ridge-near)"
+                        />
+                        <path
+                            d="M0 230 Q260 165 520 218 T1040 198 T1440 222"
+                            stroke="rgba(255,255,255,0.16)"
+                            strokeWidth="1"
+                        />
+                    </svg>
+                </div>
+            )}
 
             {/* Botón superior minimalista para volver al inicio (sin texto extra) */}
             <Link
